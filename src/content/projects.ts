@@ -101,7 +101,7 @@ export const projects: Project[] = [
     role: "Co-founder",
     color: "#9b5cf6",
     screenshot: { src: "/images/projects/saphy-creative.webp", ...SHOT },
-    link: null,
+    link: "https://saphycreative.com/",
   },
   {
     slug: "de-jeo",
