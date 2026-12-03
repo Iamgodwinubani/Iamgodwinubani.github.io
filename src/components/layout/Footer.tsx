@@ -14,7 +14,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer" className="md:col-span-3">
-          <p className="label-mono text-subtle">Navigate</p>
+          <p className="label-sm text-subtle">Navigate</p>
           <ul className="mt-5 space-y-3">
             {navLinks.map((link) => (
               <li key={link.id}>
@@ -27,7 +27,7 @@ export function Footer() {
         </nav>
 
         <div className="md:col-span-3">
-          <p className="label-mono text-subtle">Contact</p>
+          <p className="label-sm text-subtle">Contact</p>
           <ul className="mt-5 space-y-3 text-[15px]">
             <li>
               <a href={`mailto:${site.email}`} className="break-all text-muted transition-colors hover:text-fg">

@@ -1,21 +1,19 @@
 import { Reveal } from "./Reveal";
 
 type SectionHeaderProps = {
-  index: string;
   label: string;
   title: string;
   intro?: string;
   id?: string;
 };
 
-/** Editorial section opener: numbered label, large headline, optional intro. */
-export function SectionHeader({ index, label, title, intro, id }: SectionHeaderProps) {
+/** Section opener: a quiet column label, a large headline, an optional intro. */
+export function SectionHeader({ label, title, intro, id }: SectionHeaderProps) {
   return (
     <header className="grid gap-8 border-t border-line pt-6 md:grid-cols-12 md:gap-6">
       <Reveal className="md:col-span-3">
-        <p className="label-mono text-muted">
-          <span className="text-accent">{index}</span>
-          <span className="mx-2 text-subtle">/</span>
+        <p className="flex items-center gap-2.5 text-[15px] text-muted">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           {label}
         </p>
       </Reveal>

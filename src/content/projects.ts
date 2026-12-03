@@ -59,10 +59,10 @@ export const projects: Project[] = [
       },
     ],
     tags: ["Digital Trust", "Verification", "Fraud Prevention", "Marketplace Safety"],
-    role: "Founder · Product · Engineering",
+    role: "Founder, product and engineering",
     color: "#c8f25e",
     screenshot: { src: "/images/projects/vetted.webp", ...SHOT },
-    link: "https://vetted.page",
+    link: "https://vetted.page/",
   },
   {
     slug: "de-jeo",
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     role: "Client project",
     color: "#4f8df5",
     screenshot: { src: "/images/projects/de-jeo.webp", ...SHOT },
-    link: null,
+    link: "https://www.dejeosupplies.com/",
   },
   {
     slug: "enz-international",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     role: "Client project",
     color: "#d8a531",
     screenshot: { src: "/images/projects/enz-international.webp", ...SHOT },
-    link: null,
+    link: "https://www.enzinternational.co/",
   },
   {
     slug: "flamix-china",
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     role: "Client project",
     color: "#f07a2a",
     screenshot: { src: "/images/projects/flamix-china.webp", ...SHOT },
-    link: null,
+    link: "https://flamixchina.com/",
   },
 ];
 

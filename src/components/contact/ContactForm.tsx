@@ -109,7 +109,7 @@ export function ContactForm() {
           };
           return (
             <div key={f.name} className={`group relative pb-8 ${f.half ? "" : "sm:col-span-2"}`}>
-              <label htmlFor={id} className="label-mono block text-subtle transition-colors group-focus-within:text-accent">
+              <label htmlFor={id} className="label-sm block text-subtle transition-colors group-focus-within:text-accent">
                 {f.label}
               </label>
               {f.textarea ? (

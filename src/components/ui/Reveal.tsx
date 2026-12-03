@@ -1,29 +1,17 @@
-"use client";
+import type { HTMLAttributes } from "react";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
-
-type RevealProps = HTMLMotionProps<"div"> & {
+type RevealProps = HTMLAttributes<HTMLElement> & {
+  /** Kept for API compatibility; content is no longer animated in. */
   delay?: number;
-  y?: number;
   as?: "div" | "li" | "section" | "article" | "span";
 };
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-/** Fades and lifts content into view once, when it enters the viewport. */
-export function Reveal({ delay = 0, y = 24, as = "div", children, ...rest }: RevealProps) {
-  const reduce = useReducedMotion();
-  const Component = motion[as] as typeof motion.div;
-
-  return (
-    <Component
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: reduce ? 0.2 : 0.9, ease: EASE, delay }}
-      {...rest}
-    >
-      {children}
-    </Component>
-  );
+/**
+ * Layout wrapper. Sections used to fade and lift in on scroll; that was
+ * dropped so the hero's load sequence is the page's one motion moment,
+ * and content is visible immediately (better for reading and LCP).
+ */
+export function Reveal({ delay: _delay, as: Tag = "div", children, ...rest }: RevealProps) {
+  void _delay;
+  return <Tag {...rest}>{children}</Tag>;
 }

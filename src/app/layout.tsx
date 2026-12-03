@@ -4,6 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import { site } from "@/content/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteGraph } from "@/lib/structured-data";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,14 +20,16 @@ export const metadata: Metadata = {
   creator: site.fullName,
   keywords: [
     "Godwin Ubani",
-    "Software Engineer",
+    "Godwin Ubani Onyemuwa",
+    "Software engineer",
     "Founder",
     "Entrepreneur",
-    "Fintech",
-    "Payment infrastructure",
-    "Business automation",
-    "Shenzhen",
+    "Vetted",
+    "Shield Up book",
+    "Online safety guide",
+    "Web developer Shenzhen",
   ],
+  category: "technology",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -48,25 +52,11 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.fullName,
-  alternateName: site.name,
-  url: site.url,
-  email: `mailto:${site.email}`,
-  jobTitle: "Software Engineer, Founder & Entrepreneur",
-  address: { "@type": "PostalAddress", addressLocality: "Shenzhen", addressCountry: "CN" },
-};
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}>
       <body className="grain flex min-h-dvh flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
+        <JsonLd data={siteGraph()} />
         <Navbar />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
