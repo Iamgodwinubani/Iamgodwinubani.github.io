@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <div className="md:col-span-8">
             <Reveal delay={0.05}>
               <p className="flex flex-wrap items-center gap-3 text-[14px]">
-                <span className="text-muted">{project.kind === "Client" ? "Client work" : project.kind === "Founder" ? "I founded this" : "I co-founded this"}</span>
+                <span className="text-muted">{project.kind === "Client" ? "Client work" : project.kind === "Founder" ? "I founded this" : "I’m the CTO"}</span>
                 <span className="h-px w-8 bg-line-strong" aria-hidden />
                 <span style={{ color: project.color }}>{project.category}</span>
               </p>
@@ -116,7 +116,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 <dt className="label-sm text-subtle">Type</dt>
                 <dd className="mt-2 flex items-center gap-2 text-[15px] text-fg">
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: project.color }} aria-hidden />
-                  {project.kind === "Client" ? "Client work" : project.kind === "Founder" ? "My company" : "Co-founded company"}
+                  {project.kind === "Client" ? "Client work" : project.kind === "Founder" ? "My company" : "I lead technology as CTO"}
                 </dd>
               </div>
               <div>
