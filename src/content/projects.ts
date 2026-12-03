@@ -1,10 +1,10 @@
 /**
  * Selected work.
- * `kind` marks a company Godwin founded or co-founded, versus work for a client.
+ * `kind` marks a company Godwin founded or leads as CTO, versus work for a client.
  * Images live in /public/images/projects.
  */
 
-export type ProjectKind = "Founder" | "Co-founder" | "Client";
+export type ProjectKind = "Founder" | "CTO" | "Client";
 
 export type Project = {
   slug: string;
@@ -27,7 +27,7 @@ export type Project = {
   link: string | null;
 };
 
-/** A company Godwin started (alone or with partners). */
+/** A company Godwin founded or leads (not client work). */
 export const isOwnCompany = (p: Project) => p.kind !== "Client";
 
 const SHOT = { width: 1248, height: 815 };
@@ -72,11 +72,11 @@ export const projects: Project[] = [
     slug: "saphy-creative",
     index: "02",
     name: "Saphy Creative",
-    kind: "Co-founder",
+    kind: "CTO",
     category: "Brand & Creative Studio",
     summary: "The bridge between who you are and how the world sees you. Brand strategy and creative work for founders.",
     overview: [
-      "Most founders are better than their brand makes them look. Saphy Creative exists to close that gap. I co-founded it to give founders strategy, storytelling and creative execution that make people stop and pay attention.",
+      "Most founders are better than their brand makes them look. Saphy Creative exists to close that gap, with strategy, storytelling and creative execution that make people stop and pay attention. As CTO, I lead the technology behind it.",
       "The website works the way the studio does: clear about what we do, real work to show for it, packages that are easy to understand, and one obvious next step, a free call.",
     ],
     focus: [
@@ -98,7 +98,7 @@ export const projects: Project[] = [
       },
     ],
     tags: ["Branding", "Strategy", "Content", "Creative Studio"],
-    role: "Co-founder",
+    role: "CTO",
     color: "#9b5cf6",
     screenshot: { src: "/images/projects/saphy-creative.webp", ...SHOT },
     link: "https://saphycreative.com/",

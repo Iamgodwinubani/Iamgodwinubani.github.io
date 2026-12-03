@@ -11,7 +11,7 @@ export function SelectedWork() {
         id="work-title"
         label="Work"
         title="Things I've built."
-        intro="Two companies I started, and websites for businesses across Nigeria, Tanzania and China."
+        intro="A company I founded, one I lead as CTO, and websites for businesses across Nigeria, Tanzania and China."
       />
 
       <ul className="mt-16 md:mt-24">

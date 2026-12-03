@@ -9,7 +9,7 @@ export const site = {
   roles: ["Software Engineer", "Founder", "Entrepreneur"],
   title: "Godwin Ubani — Software Engineer, Founder & Entrepreneur",
   description:
-    "Godwin Ubani is a software engineer, founder and entrepreneur in Shenzhen, China. Founder of Vetted, co-founder of Saphy Creative, author of Shield Up.",
+    "Godwin Ubani is a software engineer, founder and entrepreneur in Shenzhen, China. Founder of Vetted, CTO of Saphy Creative, author of Shield Up.",
   url: "https://godwinubani.me",
   email: "iamgodwinubani@gmail.com",
   phone: "+86 180 7010 4441",
