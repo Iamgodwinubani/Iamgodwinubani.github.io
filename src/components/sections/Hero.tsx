@@ -95,8 +95,8 @@ export function Hero() {
                 </dd>
               </div>
               <div className="col-span-2 sm:col-span-1 md:col-span-2 lg:col-span-1">
-                <dt className="label-mono text-subtle">Products</dt>
-                <dd className="mt-2 text-fg">{projects.map((p) => p.name).join(" · ")}</dd>
+                <dt className="label-mono text-subtle">Founder of</dt>
+                <dd className="mt-2 text-fg">{projects.filter((p) => p.kind === "Founder").map((p) => p.name).join(" · ")}</dd>
               </div>
             </motion.dl>
           </div>

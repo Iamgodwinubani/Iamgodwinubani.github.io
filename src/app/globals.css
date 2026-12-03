@@ -14,11 +14,6 @@
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.16);
 
-  /* Product identities */
-  --pavlo: #5b8cff;
-  --nodly: #a77bff;
-  --melyo: #3ddc97;
-  --sivra: #ff8a3d;
   --danger: #ff9b85;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -35,10 +30,6 @@
   --color-accent: var(--accent);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-pavlo: var(--pavlo);
-  --color-nodly: var(--nodly);
-  --color-melyo: var(--melyo);
-  --color-sivra: var(--sivra);
   --color-danger: var(--danger);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;

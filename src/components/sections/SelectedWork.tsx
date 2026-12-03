@@ -13,7 +13,7 @@ export function SelectedWork() {
         index="01"
         label="Selected work"
         title="Things I've built."
-        intro="A selection of technology products I've brought to life."
+        intro="A product I founded, and work for the clients and brands I build with."
       />
 
       <ol className="mt-16 md:mt-24">
@@ -35,6 +35,11 @@ export function SelectedWork() {
                   <div>
                     <div className="flex items-center gap-3">
                       <span className="label-mono text-subtle">{project.index}</span>
+                      <span
+                        className={`label-mono rounded-full border px-2 py-0.5 ${project.kind === "Founder" ? "border-accent/50 text-accent" : "border-line-strong text-muted"}`}
+                      >
+                        {project.kind}
+                      </span>
                       <span className="h-px w-8 bg-line-strong transition-[width,background-color] duration-500 ease-expo group-hover/card:w-14" aria-hidden />
                       <span className="label-mono" style={{ color: project.color }}>
                         {project.category}
