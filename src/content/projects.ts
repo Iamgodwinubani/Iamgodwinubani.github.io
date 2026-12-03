@@ -1,14 +1,16 @@
 /**
  * Selected work.
- * `kind` marks a product Godwin founded versus work for a client or brand.
+ * `kind` marks a company Godwin founded or co-founded, versus work for a client.
  * Images live in /public/images/projects.
  */
+
+export type ProjectKind = "Founder" | "Co-founder" | "Client";
 
 export type Project = {
   slug: string;
   index: string;
   name: string;
-  kind: "Founder" | "Client";
+  kind: ProjectKind;
   category: string;
   /** One-line positioning used on cards */
   summary: string;
@@ -25,6 +27,9 @@ export type Project = {
   link: string | null;
 };
 
+/** A company Godwin started (alone or with partners). */
+export const isOwnCompany = (p: Project) => p.kind !== "Client";
+
 const SHOT = { width: 1248, height: 815 };
 
 export const projects: Project[] = [
@@ -34,64 +39,97 @@ export const projects: Project[] = [
     name: "Vetted",
     kind: "Founder",
     category: "Trust & Verification Platform",
-    summary:
-      "The trust layer for buying and selling with strangers online. Know who you're paying before you pay.",
+    summary: "Know who you're paying before you pay. The trust layer for buying and selling with strangers online.",
     overview: [
-      "Vetted is the trust layer for buying and selling with strangers online. It brings verified details, vouches that only real customers can leave, and reports a person has checked into one place anyone can look up in seconds.",
-      "Search a number, @handle, website or account and see what can be proven about who is on the other side. Sellers can get their own Vetted ID, so buyers can check them before they pay.",
+      "I've been targeted by online scams more than once: the fake brand deal, the job that wanted a fee first. Every time, the question was the same. Who is actually on the other side of this chat?",
+      "Vetted answers that. Search a number, @handle, website or account and see what can be proven about it: verified details, vouches only real customers can leave, and reports that have been checked. Honest sellers get a Vetted ID, so buyers can check them in seconds.",
     ],
     focus: [
       {
-        title: "Instant checks",
-        body: "Look up a number, handle, website or account and see what is known about it in seconds.",
+        title: "Check anyone in seconds",
+        body: "Look up a number, handle, website or account before money moves.",
       },
       {
         title: "Vetted IDs",
-        body: "A public profile that shows proven details, such as ownership of a website, in one place.",
+        body: "One public profile that shows what a seller can prove, like owning their website.",
       },
       {
-        title: "Real customer vouches",
-        body: "Vouches and ratings that only genuine customers can leave, so reputation means something.",
+        title: "Vouches that mean something",
+        body: "Only genuine customers can leave them, so reputation can't be faked.",
       },
       {
-        title: "Published reports",
-        body: "Reports that have been checked, so people can see warning signs before they pay.",
+        title: "Checked reports",
+        body: "Warning signs people can see before they pay, not after.",
       },
     ],
     tags: ["Digital Trust", "Verification", "Fraud Prevention", "Marketplace Safety"],
-    role: "Founder, product and engineering",
+    role: "Founder. Product, design and engineering",
     color: "#c8f25e",
     screenshot: { src: "/images/projects/vetted.webp", ...SHOT },
     link: "https://vetted.page/",
   },
   {
-    slug: "de-jeo",
+    slug: "saphy-creative",
     index: "02",
+    name: "Saphy Creative",
+    kind: "Co-founder",
+    category: "Brand & Creative Studio",
+    summary: "The bridge between who you are and how the world sees you. Brand strategy and creative work for founders.",
+    overview: [
+      "Most founders are better than their brand makes them look. Saphy Creative exists to close that gap. I co-founded it to give founders strategy, storytelling and creative execution that make people stop and pay attention.",
+      "The website works the way the studio does: clear about what we do, real work to show for it, packages that are easy to understand, and one obvious next step, a free call.",
+    ],
+    focus: [
+      {
+        title: "Brand strategy",
+        body: "Working out what a founder stands for before anything gets designed.",
+      },
+      {
+        title: "Storytelling and content",
+        body: "Turning that position into words and content people actually remember.",
+      },
+      {
+        title: "Identity and design",
+        body: "Logos, visual systems and websites that look like they mean it.",
+      },
+      {
+        title: "Clear packages",
+        body: "Founders can see what they get and start with a free call.",
+      },
+    ],
+    tags: ["Branding", "Strategy", "Content", "Creative Studio"],
+    role: "Co-founder",
+    color: "#9b5cf6",
+    screenshot: { src: "/images/projects/saphy-creative.webp", ...SHOT },
+    link: null,
+  },
+  {
+    slug: "de-jeo",
+    index: "03",
     name: "De Jeo",
     kind: "Client",
     category: "Hospital & Scientific Supply",
-    summary:
-      "An online storefront for certified hospital and laboratory equipment, priced in Naira and delivered nationwide.",
+    summary: "An online store for certified hospital and lab equipment, priced in Naira and delivered across Nigeria.",
     overview: [
-      "De Jeo Hospital & Scientific Supply provides certified hospital and laboratory equipment in Nigeria, priced in Naira, delivered and installed nationwide.",
-      "The website brings their catalogue online: facilities can search equipment, browse by category, build a cart, request a quote and track an order, all in one place.",
+      "De Jeo supplies certified hospital and laboratory equipment across Nigeria, delivered and installed. Their customers are hospitals and labs that need to buy with confidence, not browse for fun.",
+      "So the website is built for buyers. Facilities can search the catalogue, browse by category, build a cart, request a quote and track an order, all in one place and priced in Naira.",
     ],
     focus: [
       {
         title: "Searchable catalogue",
-        body: "Find ultrasound machines, monitors, centrifuges and more by search or by category.",
+        body: "Ultrasound machines, monitors, centrifuges and more, by search or by category.",
       },
       {
         title: "Quotes and cart",
-        body: "Facilities can collect equipment in a cart and request a quote directly.",
+        body: "Facilities collect what they need and ask for a quote directly.",
       },
       {
         title: "Order tracking",
-        body: "Customers can follow an order from purchase through delivery and installation.",
+        body: "Customers follow an order from purchase to delivery and installation.",
       },
       {
-        title: "Built for buyers",
-        body: "Clear pricing in Naira, language options and a layout made for procurement teams.",
+        title: "Made for procurement",
+        body: "Clear Naira pricing, language options and a layout procurement teams can move through fast.",
       },
     ],
     tags: ["E-commerce", "Healthcare", "Catalogue", "Order Tracking"],
@@ -102,32 +140,31 @@ export const projects: Project[] = [
   },
   {
     slug: "enz-international",
-    index: "03",
+    index: "04",
     name: "ENZ International",
     kind: "Client",
     category: "China Sourcing & Inspection",
-    summary:
-      "Helping ambitious businesses buy from China with clarity, with every order inspected before it ships.",
+    summary: "Buying machinery from China, with clarity. Every order inspected before it ships.",
     overview: [
-      "ENZ International helps businesses source machinery and production lines from China: finding the right supplier, checking quality before shipment, and giving clients one accountable lead from first brief to final delivery.",
-      "The website presents that service clearly, with equipment search across machines and production lines, real supplier visits, and a direct way to book a call.",
+      "Buying machinery from China is risky when you can't see the factory. ENZ International takes that risk away: they find the right supplier, inspect quality before shipment, and give each client one accountable person from first brief to final delivery.",
+      "The website had to earn that trust from a distance. It shows equipment across machines and production lines, real supplier visits, and a direct way to book a call.",
     ],
     focus: [
       {
         title: "Supplier sourcing",
-        body: "Matching each client with the right manufacturer for the machinery they need.",
+        body: "Matching each client with the right manufacturer for the machine they need.",
       },
       {
-        title: "Pre-shipment inspection",
-        body: "Quality checked in China before anything leaves the factory.",
+        title: "Inspection before shipping",
+        body: "Quality is checked in China before anything leaves the factory.",
       },
       {
         title: "Equipment search",
-        body: "Browse machines and production lines, from rice mills to bricks and packaging.",
+        body: "Machines and production lines, from rice mills to bricks and packaging.",
       },
       {
-        title: "One accountable lead",
-        body: "A single point of contact from the first brief to final delivery.",
+        title: "One person accountable",
+        body: "A single point of contact from the first brief to delivery.",
       },
     ],
     tags: ["Sourcing", "Manufacturing", "Inspection", "B2B"],
@@ -138,32 +175,31 @@ export const projects: Project[] = [
   },
   {
     slug: "flamix-china",
-    index: "04",
+    index: "05",
     name: "Flamix China",
     kind: "Client",
     category: "Sourcing, Logistics & Education",
-    summary:
-      "A gateway connecting Tanzania with China's manufacturing and academic opportunities.",
+    summary: "A gateway between Tanzania and China, for products, shipping and scholarships.",
     overview: [
-      "Flamix China Company Limited connects Tanzanian entrepreneurs and students with China, through product sourcing, reliable logistics and scholarship opportunities.",
-      "The website brings these services together, with a product catalogue, a clear explanation of the process, logistics and education sections, quote requests over WhatsApp, and language and dark-mode options.",
+      "Flamix China connects Tanzanian entrepreneurs and students with China: sourcing products from manufacturers, shipping them home reliably, and guiding students towards scholarships.",
+      "Three services, one website. It brings them together with a product catalogue, a clear explanation of how the process works, quote requests over WhatsApp, and language and dark-mode options.",
     ],
     focus: [
       {
         title: "Sourcing",
-        body: "Helping entrepreneurs find and buy products from Chinese manufacturers.",
+        body: "Helping entrepreneurs find and buy from Chinese manufacturers.",
       },
       {
         title: "Logistics",
-        body: "Moving goods from China to Tanzania reliably.",
+        body: "Getting goods from China to Tanzania reliably.",
       },
       {
         title: "Scholarships",
-        body: "Guiding students towards academic opportunities in China.",
+        body: "Guiding students towards study opportunities in China.",
       },
       {
         title: "Easy to reach",
-        body: "Quote requests over WhatsApp, consultations, and multiple languages.",
+        body: "Quotes over WhatsApp, consultations and more than one language.",
       },
     ],
     tags: ["Sourcing", "Logistics", "Education", "Tanzania–China"],

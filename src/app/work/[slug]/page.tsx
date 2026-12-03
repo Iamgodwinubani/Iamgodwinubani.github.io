@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <div className="md:col-span-8">
             <Reveal delay={0.05}>
               <p className="flex flex-wrap items-center gap-3 text-[14px]">
-                <span className="text-muted">{project.kind === "Founder" ? "Founded by me" : "Client work"}</span>
+                <span className="text-muted">{project.kind === "Client" ? "Client work" : project.kind === "Founder" ? "I founded this" : "I co-founded this"}</span>
                 <span className="h-px w-8 bg-line-strong" aria-hidden />
                 <span style={{ color: project.color }}>{project.category}</span>
               </p>
@@ -86,7 +86,6 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 className={buttonClasses("primary", "mt-8")}
               >
                 <span>Visit {project.name}</span>
-                <span className="sr-only"> (opens in a new tab)</span>
                 <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden className="transition-transform duration-300 ease-expo group-hover:-translate-y-px group-hover:translate-x-0.5" />
               </a>
             ) : null}
@@ -117,7 +116,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 <dt className="label-sm text-subtle">Type</dt>
                 <dd className="mt-2 flex items-center gap-2 text-[15px] text-fg">
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: project.color }} aria-hidden />
-                  {project.kind === "Founder" ? "Founded by Godwin" : "Client work"}
+                  {project.kind === "Client" ? "Client work" : project.kind === "Founder" ? "My company" : "Co-founded company"}
                 </dd>
               </div>
               <div>
@@ -130,8 +129,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                   <dd className="mt-2">
                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[15px] text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
                       Visit {project.name}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                      <ArrowUpRight size={14} aria-hidden />
+                            <ArrowUpRight size={14} aria-hidden />
                     </a>
                   </dd>
                 </div>
@@ -141,7 +139,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
           <div className="md:col-span-7 md:col-start-6">
             <Reveal>
-              <h2 className="label-sm text-subtle">Overview</h2>
+              <h2 className="label-sm text-subtle">The story</h2>
             </Reveal>
             <div className="mt-6 space-y-6">
               {project.overview.map((p, i) => (
@@ -159,7 +157,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <section aria-labelledby="focus-title" className="mt-24 md:mt-36">
           <Reveal>
             <h2 id="focus-title" className="label-sm border-t border-line pt-6 text-subtle">
-              What it focuses on
+              What it does
             </h2>
           </Reveal>
           <ul className="mt-10 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
@@ -176,10 +174,10 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         {/* CTA */}
         <Reveal className="mt-24 flex flex-col items-start justify-between gap-8 border-t border-line pt-10 md:mt-36 md:flex-row md:items-center">
           <p className="max-w-lg text-pretty text-2xl font-medium tracking-[-0.03em] text-fg md:text-3xl">
-            Want to talk about {project.name} or something similar?
+            Building something like {project.name}? Let’s talk.
           </p>
           <ButtonLink href="/#contact" icon={<ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />}>
-            Get in touch
+            Talk to me
           </ButtonLink>
         </Reveal>
 

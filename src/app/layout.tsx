@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "Founder",
     "Entrepreneur",
     "Vetted",
+    "Saphy Creative",
     "Shield Up book",
     "Online safety guide",
     "Web developer Shenzhen",

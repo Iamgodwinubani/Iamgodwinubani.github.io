@@ -30,8 +30,8 @@ export function Contact() {
         <div className="md:col-span-5">
           <Reveal>
             <p className="max-w-md text-pretty text-lg leading-relaxed text-muted md:text-xl">
-              I&apos;m always interested in meaningful conversations, ambitious ideas, and opportunities to build
-              something valuable.
+              An idea, a product, a brand that deserves to be taken seriously. Tell me what you&apos;re working on.
+              I read every message myself.
             </p>
           </Reveal>
 

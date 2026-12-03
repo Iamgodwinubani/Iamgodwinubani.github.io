@@ -1,11 +1,11 @@
-import { expertise } from "@/content/profile";
+import { expertise, tools } from "@/content/profile";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Expertise() {
   return (
     <section id="expertise" aria-labelledby="expertise-title" className="container-page pt-32 md:pt-48">
-      <SectionHeader id="expertise-title" label="Expertise" title="Where I create value." />
+      <SectionHeader id="expertise-title" label="What I do" title="Four crafts, one person." />
 
       <ul className="mt-16 border-b border-line md:mt-24">
         {expertise.map((item, i) => (
@@ -31,6 +31,10 @@ export function Expertise() {
           </Reveal>
         ))}
       </ul>
+
+      <p className="mt-10 max-w-3xl text-pretty text-[15px] leading-relaxed text-subtle">
+        Built with {tools.slice(0, -1).join(", ")} and {tools[tools.length - 1]}.
+      </p>
     </section>
   );
 }

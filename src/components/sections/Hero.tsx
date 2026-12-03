@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Portrait } from "@/components/ui/Portrait";
 import { LocalTime } from "@/components/ui/LocalTime";
-import { projects } from "@/content/projects";
+import { isOwnCompany, projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { book } from "@/content/book";
 
@@ -61,16 +61,16 @@ export function Hero() {
                 {...fade(0.75)}
                 className="max-w-[34rem] text-pretty text-lg leading-relaxed text-muted md:text-[1.375rem] md:leading-[1.5]"
               >
-                I build technology products, digital experiences, and businesses at the intersection of{" "}
-                <span className="text-fg">software, innovation, and entrepreneurship.</span>
+                Products, websites, companies, and a book on surviving the internet. Everything I make comes back to
+                one question: <span className="text-fg">can people trust what they find online?</span>
               </motion.p>
 
               <motion.div {...fade(0.85)} className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <ButtonLink href="/#work" icon={<ArrowDownRight size={16} strokeWidth={1.75} aria-hidden />}>
-                  Explore my work
+                  See my work
                 </ButtonLink>
                 <ButtonLink href="/#contact" variant="secondary" icon={<ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />}>
-                  Get in touch
+                  Talk to me
                 </ButtonLink>
               </motion.div>
             </div>
@@ -91,8 +91,8 @@ export function Hero() {
                 </dd>
               </div>
               <div>
-                <dt className="label-sm text-subtle">Founder of</dt>
-                <dd className="mt-2 text-fg">{projects.filter((p) => p.kind === "Founder").map((p) => p.name).join(", ")}</dd>
+                <dt className="label-sm text-subtle">Building</dt>
+                <dd className="mt-2 text-fg">{projects.filter(isOwnCompany).map((p) => p.name).join(", ")}</dd>
               </div>
               <div>
                 <dt className="label-sm text-subtle">Author of</dt>

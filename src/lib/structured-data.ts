@@ -1,5 +1,5 @@
 import { book } from "@/content/book";
-import { projects, type Project } from "@/content/projects";
+import { isOwnCompany, projects, type Project } from "@/content/projects";
 import { site } from "@/content/site";
 
 /**
@@ -14,7 +14,7 @@ export const ids = {
 
 const abs = (path: string) => new URL(path, site.url).toString();
 
-const founded = projects.filter((p) => p.kind === "Founder");
+const companies = projects.filter(isOwnCompany);
 
 export function siteGraph() {
   return {
@@ -40,13 +40,13 @@ export function siteGraph() {
           "Online safety",
           "Entrepreneurship",
         ],
-        founder: founded.map((p) => ({
+        // Person has no "founder" property in schema.org; companies are linked via worksFor.
+        worksFor: companies.map((p) => ({
           "@type": "Organization",
           name: p.name,
           ...(p.link ? { url: p.link } : {}),
           description: p.summary,
         })),
-        ...(founded[0]?.link ? { worksFor: { "@type": "Organization", name: founded[0].name, url: founded[0].link } } : {}),
       },
       {
         "@type": "WebSite",
