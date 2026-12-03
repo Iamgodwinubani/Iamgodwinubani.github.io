@@ -9,7 +9,7 @@ export const site = {
   roles: ["Software Engineer", "Founder", "Entrepreneur"],
   title: "Godwin Ubani — Software Engineer, Founder & Entrepreneur",
   description:
-    "Godwin Ubani is a Software Engineer, Founder, and Entrepreneur building scalable digital products across fintech, payment infrastructure, business automation, and technology.",
+    "Godwin Ubani is a software engineer, founder and entrepreneur in Shenzhen, China. Founder of Vetted, author of Shield Up, and builder of websites for brands.",
   url: "https://godwinubani.me",
   email: "iamgodwinubani@gmail.com",
   phone: "+86 180 7010 4441",
@@ -35,6 +35,7 @@ export const site = {
 export const navLinks = [
   { label: "Home", href: "/#top", id: "top" },
   { label: "Work", href: "/#work", id: "work" },
+  { label: "Book", href: "/#book", id: "book" },
   { label: "About", href: "/#about", id: "about" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ] as const;

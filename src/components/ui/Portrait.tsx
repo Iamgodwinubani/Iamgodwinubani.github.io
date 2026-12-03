@@ -50,19 +50,19 @@ export function Portrait({
             {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "left-3 bottom-3 border-l border-b", "right-3 bottom-3 border-r border-b"].map((c) => (
               <span key={c} className={`absolute h-4 w-4 border-fg/30 ${c}`} aria-hidden />
             ))}
-            <span className="label-mono relative text-subtle">Portrait</span>
+            <span className="label-sm relative text-subtle">Portrait</span>
             <span
               aria-hidden
               className="relative self-center text-[clamp(4rem,10vw,7rem)] font-medium leading-none tracking-[-0.06em] text-fg/[0.08]"
             >
               GU
             </span>
-            <span className="label-mono relative text-subtle">Photograph · 4:5</span>
+            <span className="label-sm relative text-subtle">Photograph · 4:5</span>
           </div>
         )}
       </div>
       {caption ? (
-        <figcaption className="label-mono mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-subtle">
+        <figcaption className="label-sm mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-subtle">
           <span>{caption}</span>
           <span>{site.location}</span>
         </figcaption>

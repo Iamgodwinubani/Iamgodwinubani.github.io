@@ -102,7 +102,7 @@ export function Navbar() {
     <>
       <a
         href="#main"
-        className="label-mono fixed left-4 top-3 z-[70] -translate-y-20 rounded-full bg-fg px-4 py-2 text-bg transition-transform focus:translate-y-0"
+        className="label-sm fixed left-4 top-3 z-[70] -translate-y-20 rounded-full bg-fg px-4 py-2 text-bg transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>
@@ -201,7 +201,7 @@ export function Navbar() {
                     className="flex items-baseline justify-between py-5 text-[2.5rem] font-medium tracking-[-0.04em] text-fg active:text-accent"
                   >
                     {link.label}
-                    <span className="label-mono text-subtle">0{i + 1}</span>
+                    <span className="label-sm text-subtle">0{i + 1}</span>
                   </Link>
                 </motion.li>
               ))}

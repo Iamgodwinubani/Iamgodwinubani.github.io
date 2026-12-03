@@ -7,6 +7,7 @@ import { Portrait } from "@/components/ui/Portrait";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
+import { book } from "@/content/book";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const HEADLINE = ["I", "build", "things", "that", "move", "ideas", "forward"];
@@ -24,13 +25,8 @@ export function Hero() {
     <section id="top" aria-labelledby="hero-title" className="relative pt-[calc(var(--nav-h)+40px)] md:pt-[calc(var(--nav-h)+72px)]">
       <div className="container-page">
         {/* Intro label */}
-        <motion.p {...fade(0.1)} className="label-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
-          {site.roles.map((role, i) => (
-            <span key={role} className="flex items-center gap-3">
-              {role.toUpperCase()}
-              {i < site.roles.length - 1 ? <span className="text-subtle" aria-hidden>/</span> : null}
-            </span>
-          ))}
+        <motion.p {...fade(0.1)} className="text-[15px] text-muted md:text-base">
+          {site.name}, software engineer, founder and entrepreneur in {site.location.split(",")[0]}.
         </motion.p>
 
         {/* Headline */}
@@ -80,23 +76,31 @@ export function Hero() {
             </div>
 
             {/* Meta strip */}
-            <motion.dl {...fade(1)} className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 text-[14px] sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
+            <motion.dl {...fade(1)} className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 text-[14px] sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4">
               <div>
-                <dt className="label-mono text-subtle">Location</dt>
+                <dt className="label-sm text-subtle">Location</dt>
                 <dd className="mt-2 flex items-center gap-2 text-fg">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-                  Based in {site.location}
+                  {site.location}
                 </dd>
               </div>
               <div>
-                <dt className="label-mono text-subtle">Local time</dt>
+                <dt className="label-sm text-subtle">Local time</dt>
                 <dd className="mt-2 text-fg">
                   <LocalTime />
                 </dd>
               </div>
-              <div className="col-span-2 sm:col-span-1 md:col-span-2 lg:col-span-1">
-                <dt className="label-mono text-subtle">Founder of</dt>
-                <dd className="mt-2 text-fg">{projects.filter((p) => p.kind === "Founder").map((p) => p.name).join(" · ")}</dd>
+              <div>
+                <dt className="label-sm text-subtle">Founder of</dt>
+                <dd className="mt-2 text-fg">{projects.filter((p) => p.kind === "Founder").map((p) => p.name).join(", ")}</dd>
+              </div>
+              <div>
+                <dt className="label-sm text-subtle">Author of</dt>
+                <dd className="mt-2">
+                  <a href="#book" className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent">
+                    {book.shortTitle}
+                  </a>
+                </dd>
               </div>
             </motion.dl>
           </div>

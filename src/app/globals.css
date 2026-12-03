@@ -103,12 +103,12 @@ main[id],
   }
 }
 
-@utility label-mono {
-  font-family: var(--font-mono);
-  font-size: 11px;
+/* Small sentence-case label for metadata (dt, column labels). */
+@utility label-sm {
+  font-size: 13px;
   line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  font-weight: 450;
 }
 
 @utility text-balance {

@@ -10,9 +10,8 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="container-page pt-32 md:pt-48">
       <div className="border-t border-line pt-6">
         <Reveal>
-          <p className="label-mono text-muted">
-            <span className="text-accent">06</span>
-            <span className="mx-2 text-subtle">/</span>
+          <p className="flex items-center gap-2.5 text-[15px] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
             Get in touch
           </p>
         </Reveal>
@@ -52,7 +51,7 @@ export function Contact() {
                 { label: "Location", value: site.location },
               ].map((row) => (
                 <div key={row.label} className="flex items-baseline justify-between gap-6 border-b border-line py-5">
-                  <dt className="label-mono shrink-0 text-subtle">{row.label}</dt>
+                  <dt className="label-sm shrink-0 text-subtle">{row.label}</dt>
                   <dd className="min-w-0 text-right text-[15px] text-fg sm:text-base">
                     {row.href ? (
                       <a href={row.href} className="break-all underline-offset-4 transition-colors hover:text-accent hover:underline">

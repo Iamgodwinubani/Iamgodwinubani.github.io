@@ -15,7 +15,7 @@ export function Approach() {
 
   return (
     <section id="approach" aria-labelledby="approach-title" className="container-page pt-32 md:pt-48">
-      <SectionHeader id="approach-title" index="05" label="Approach" title="From problem to product." />
+      <SectionHeader id="approach-title" label="Approach" title="From problem to product." />
 
       <ol ref={ref} className="relative mt-16 grid gap-0 md:mt-24 md:grid-cols-4">
         {/* Progress rail — horizontal on desktop, vertical on mobile */}
@@ -37,7 +37,7 @@ export function Approach() {
               className="absolute left-0 top-1.5 h-[11px] w-[11px] border border-accent bg-bg md:-top-[5px]"
               aria-hidden
             />
-            <span className="label-mono text-accent">{step.index}</span>
+            <span className="label-sm text-accent">{step.index}</span>
             <h3 className="mt-4 text-[clamp(2rem,3.4vw,3rem)] font-medium leading-none tracking-[-0.045em] text-fg md:mt-8">
               {step.title}
             </h3>
