@@ -29,7 +29,7 @@ export function Book() {
             target="_blank"
             rel="noopener"
             className="group/cover block max-w-[13rem] sm:max-w-[16rem] md:sticky md:top-[calc(var(--nav-h)+40px)] md:max-w-none"
-            aria-label={`Read ${book.title} (PDF, opens in a new tab)`}
+            aria-label={`Read ${book.title}`}
           >
             <Image
               src={book.cover.src}
@@ -64,16 +64,12 @@ export function Book() {
             <a href={book.pdf} target="_blank" rel="noopener" className={buttonClasses("primary")}>
               <BookOpen size={16} strokeWidth={1.75} aria-hidden />
               <span>Read the book</span>
-              <span className="sr-only"> (PDF, opens in a new tab)</span>
             </a>
             <a href={book.pdf} download={book.downloadName} className={buttonClasses("secondary")}>
               <Download size={16} strokeWidth={1.75} aria-hidden />
-              <span>Download PDF</span>
+              <span>Download</span>
             </a>
           </div>
-          <p className="mt-4 text-[13px] text-subtle">
-            Free. {book.pages} pages, {book.edition.toLowerCase()} ({book.year}). Opens on any phone or computer.
-          </p>
 
           {/* Contents: a real sequence, so it keeps its chapter numbers */}
           <div className="mt-16 border-t border-white/10 pt-6 md:mt-20">

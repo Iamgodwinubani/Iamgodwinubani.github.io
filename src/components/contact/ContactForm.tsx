@@ -113,7 +113,7 @@ export function ContactForm() {
                 {f.label}
               </label>
               {f.textarea ? (
-                <textarea {...common} rows={5} placeholder="Tell me about the idea, product, or opportunity." />
+                <textarea {...common} rows={5} placeholder="What are you building, and where are you stuck?" />
               ) : (
                 <input
                   {...common}

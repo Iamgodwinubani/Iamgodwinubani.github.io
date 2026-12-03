@@ -9,9 +9,9 @@ export function SelectedWork() {
     <section id="work" aria-labelledby="work-title" className="container-page pt-32 md:pt-48">
       <SectionHeader
         id="work-title"
-        label="Selected work"
+        label="Work"
         title="Things I've built."
-        intro="A product I founded, and websites for the clients and brands I work with."
+        intro="Two companies I started, and websites for businesses across Nigeria, Tanzania and China."
       />
 
       <ul className="mt-16 md:mt-24">
@@ -30,10 +30,10 @@ export function SelectedWork() {
                   <p className="flex flex-wrap items-center gap-3 text-[13px]">
                     <span
                       className={`rounded-full border px-2.5 py-0.5 font-medium ${
-                        project.kind === "Founder" ? "border-accent/50 text-accent" : "border-line-strong text-muted"
+                        project.kind === "Client" ? "border-line-strong text-muted" : "border-accent/50 text-accent"
                       }`}
                     >
-                      {project.kind === "Founder" ? "Founded by me" : "Client"}
+                      {project.kind}
                     </span>
                     <span style={{ color: project.color }}>{project.category}</span>
                   </p>
@@ -60,7 +60,7 @@ export function SelectedWork() {
                   <div className="flex flex-wrap items-center gap-x-8 gap-y-4 text-[15px] font-medium">
                     <span className="inline-flex items-center gap-2 text-fg" aria-hidden>
                       <span className="relative">
-                        Read the case study
+                        See the story
                         <span
                           className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-expo group-hover/card:scale-x-100"
                           style={{ background: project.color }}
@@ -73,10 +73,10 @@ export function SelectedWork() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`Visit ${project.name}`}
                         className="relative z-10 inline-flex items-center gap-1.5 text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-fg"
                       >
-                        Visit website
-                        <span className="sr-only"> of {project.name} (opens in a new tab)</span>
+                        Visit site
                         <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden />
                       </a>
                     ) : null}

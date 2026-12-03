@@ -9,7 +9,7 @@ export function About() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="container-page pt-32 md:pt-48">
-      <SectionHeader id="about-title" label="About" title="More than just writing code." />
+      <SectionHeader id="about-title" label="About" title="I learned the internet the hard way." />
 
       <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-12 md:gap-6">
         <Reveal className="md:col-span-4">

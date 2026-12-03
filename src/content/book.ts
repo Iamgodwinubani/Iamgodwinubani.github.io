@@ -22,7 +22,7 @@ export const book = {
   intro:
     "I lost my first social media account to a hacker because my password was little more than my first name and a few numbers. Later came the fake brand deals, the job offers that asked for a fee, the giveaways that were never real. Shield Up is everything those years taught me, written so you don't have to learn it the hard way.",
   body:
-    "It is a practical manual, not a lecture. It explains how online attacks actually work, how to lock down your accounts in an afternoon, how to spot the scams aimed at young people chasing money and recognition, and how to protect yourself in an age of AI voice clones and deepfakes. It ends with checklists you can work through today.",
+    "It's not a lecture. It's a manual: how attacks actually work, how to lock down your accounts in one afternoon, how to spot the scams built for young people chasing money and recognition, and how to stay safe when voices and faces can be faked. Read it, then share it with your people.",
 
   chapters: [
     "Growing up in a digital storm",

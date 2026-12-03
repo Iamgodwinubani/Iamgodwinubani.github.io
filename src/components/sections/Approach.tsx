@@ -15,7 +15,7 @@ export function Approach() {
 
   return (
     <section id="approach" aria-labelledby="approach-title" className="container-page pt-32 md:pt-48">
-      <SectionHeader id="approach-title" label="Approach" title="From problem to product." />
+      <SectionHeader id="approach-title" label="How I work" title="Listen first. Then build." />
 
       <ol ref={ref} className="relative mt-16 grid gap-0 md:mt-24 md:grid-cols-4">
         {/* Progress rail — horizontal on desktop, vertical on mobile */}
