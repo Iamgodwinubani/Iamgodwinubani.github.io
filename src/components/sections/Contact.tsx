@@ -49,7 +49,6 @@ export function Contact() {
                 { label: "Email", value: site.email, href: `mailto:${site.email}` },
                 { label: "Phone", value: site.phone, href: site.phoneHref },
                 { label: "Location", value: site.location as string, href: undefined as string | undefined },
-                ...socials.map((s) => ({ label: s.label, value: s.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: s.href })),
               ].map((row) => (
                 <div key={row.label} className="flex items-baseline justify-between gap-6 border-b border-line py-5">
                   <dt className="label-sm shrink-0 text-subtle">{row.label}</dt>
@@ -68,6 +67,20 @@ export function Contact() {
                 </div>
               ))}
             </dl>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-[15px]" aria-label="Social profiles">
+              {socials.map((s) => (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
 
