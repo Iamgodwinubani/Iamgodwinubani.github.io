@@ -6,10 +6,10 @@ export const site = {
   name: "Godwin Ubani",
   fullName: "Godwin Ubani Onyemuwa",
   wordmark: "GODWIN UBANI",
-  roles: ["Software Engineer", "Founder", "Entrepreneur"],
-  title: "Godwin Ubani — Software Engineer, Founder & Entrepreneur",
+  roles: ["Technopreneur", "Software Engineer", "Business Leader"],
+  title: "Godwin Ubani — Technopreneur & Software Engineer",
   description:
-    "Godwin Ubani is a software engineer, founder and entrepreneur in Shenzhen, China. Founder of Vetted, CTO of Saphy Creative, author of Shield Up.",
+    "Godwin Ubani is a technopreneur and software engineer building technology companies across software, AI, cybersecurity, clean energy and cross-border commerce.",
   url: "https://godwinubani.me",
   email: "iamgodwinubani@gmail.com",
   phone: "",
@@ -31,6 +31,14 @@ export const site = {
   portraitAbout: "/images/portrait-about.jpg" as string | null,
   portraitAboutAlt: "Godwin Ubani testing hardware at a technology store",
 } as const;
+
+/**
+ * Social profiles. Add one line per profile; it appears in the contact
+ * section, the footer, and the profile search engines read.
+ */
+export const socials: { label: string; href: string }[] = [
+  { label: "GitHub", href: "https://github.com/Iamgodwinubani" },
+];
 
 export const navLinks = [
   { label: "Home", href: "/#top", id: "top" },

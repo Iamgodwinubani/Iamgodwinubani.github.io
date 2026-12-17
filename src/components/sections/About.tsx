@@ -9,7 +9,7 @@ export function About() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="container-page pt-32 md:pt-48">
-      <SectionHeader id="about-title" label="About" title="I learned the internet the hard way." />
+      <SectionHeader id="about-title" label="About" title="Technopreneur." />
 
       <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-12 md:gap-6">
         <Reveal className="md:col-span-4">
@@ -26,7 +26,7 @@ export function About() {
 
         <div className="md:col-span-7 md:col-start-6">
           <Reveal>
-            <p className="text-pretty text-[clamp(1.6rem,3vw,2.5rem)] font-medium leading-[1.2] tracking-[-0.035em] text-fg">
+            <p className="text-pretty text-[clamp(1.35rem,2.2vw,1.9rem)] font-medium leading-[1.3] tracking-[-0.03em] text-fg">
               {lead}
             </p>
           </Reveal>
@@ -48,7 +48,7 @@ export function About() {
           </Reveal>
 
           <Reveal>
-            <dl className="mt-16 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-3 md:mt-24">
+            <dl className="mt-16 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 md:mt-24">
               {about.facts.map((f) => (
                 <div key={f.label} className="bg-bg p-5">
                   <dt className="label-sm text-subtle">{f.label}</dt>

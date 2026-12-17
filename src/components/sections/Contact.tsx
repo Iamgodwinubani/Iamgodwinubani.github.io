@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { site } from "@/content/site";
+import { site, socials } from "@/content/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { CopyEmail } from "@/components/contact/CopyEmail";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -48,13 +48,17 @@ export function Contact() {
               {[
                 { label: "Email", value: site.email, href: `mailto:${site.email}` },
                 { label: "Phone", value: site.phone, href: site.phoneHref },
-                { label: "Location", value: site.location },
+                { label: "Location", value: site.location as string, href: undefined as string | undefined },
+                ...socials.map((s) => ({ label: s.label, value: s.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), href: s.href })),
               ].map((row) => (
                 <div key={row.label} className="flex items-baseline justify-between gap-6 border-b border-line py-5">
                   <dt className="label-sm shrink-0 text-subtle">{row.label}</dt>
                   <dd className="min-w-0 text-right text-[15px] text-fg sm:text-base">
                     {row.href ? (
-                      <a href={row.href} className="break-all underline-offset-4 transition-colors hover:text-accent hover:underline">
+                      <a
+                        href={row.href}
+                        {...(row.href.startsWith("http") ? { target: "_blank", rel: "me noopener noreferrer" } : {})}
+                        className="break-all underline-offset-4 transition-colors hover:text-accent hover:underline">
                         {row.value}
                       </a>
                     ) : (

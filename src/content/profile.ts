@@ -1,16 +1,22 @@
 /** About, expertise, tools and approach content. Written in Godwin's own voice. */
 
 export const about = {
+  /** Godwin's own bio, used as written. The first paragraph is shown large. */
   paragraphs: [
-    "I'm Godwin. I design, I engineer, and I build businesses, and I don't keep those three apart.",
-    "I learned the internet the hard way. My first account got hacked because my password was weak. I was offered brand deals that wanted a fee, and jobs that wanted money before the first day. Every one of those lessons ended up in something I made: a book on staying safe online, and Vetted, so people can check who they're paying before they pay.",
-    "Today I work from Shenzhen with founders and businesses who want to be taken seriously online, from a medical supplier in Nigeria to a sourcing company bridging China and Tanzania. I find what actually matters, then I ship it: the product, the website, the brand.",
+    "Godwin Ubani is a technopreneur, software engineer, and business leader focused on building technology companies that address real-world challenges through innovation, intelligent software, and strategic execution. His work centers on developing scalable products and ventures across software, artificial intelligence, cybersecurity, renewable energy, and cross-border commerce.",
+    "Driven by the belief that technology should create opportunity and improve lives, Godwin approaches entrepreneurship with a long-term vision of building globally competitive companies rooted in Africa and designed for international markets. He combines engineering expertise with product thinking and business strategy to develop solutions that are practical, user-focused, and built for sustainable growth.",
+    "Throughout his entrepreneurial journey, Godwin has concentrated on identifying underserved markets, simplifying complex processes, and leveraging technology to connect people, businesses, and opportunities across borders. His leadership philosophy emphasizes disciplined execution, continuous innovation, and building organizations where exceptional talent can thrive.",
+    "Beyond product development, he is a strong advocate for emerging technologies and their role in shaping the future of business. His interests span artificial intelligence, cybersecurity, digital infrastructure, clean energy, financial technology, and global trade, with a commitment to creating solutions that generate both commercial success and positive societal impact.",
+    "Godwin believes the next generation of globally influential technology companies can emerge from Africa by combining local insight with world-class execution. His ambition is to build enduring enterprises recognized for innovation, quality, and meaningful impact—companies that not only compete globally but also contribute to economic development and inspire future entrepreneurs.",
+    "As he continues to expand his portfolio of technology ventures, Godwin remains committed to a simple principle:",
   ],
-  closing: "The internet doesn't have to happen to you. You can shape it.",
+  closing:
+    "Lasting businesses are built by solving meaningful problems, earning trust through excellence, and creating value that endures.",
   facts: [
     { label: "Based in", value: "Shenzhen, China" },
     { label: "Building", value: "Vetted and Saphy Creative" },
-    { label: "Wrote", value: "Shield Up (2025)" },
+    { label: "Focus", value: "Software, AI, cybersecurity, clean energy, cross-border commerce" },
+    { label: "Author of", value: "Shield Up (2025)" },
   ],
 };
 

@@ -26,7 +26,7 @@ export function Hero() {
       <div className="container-page">
         {/* Intro label */}
         <motion.p {...fade(0.1)} className="text-[15px] text-muted md:text-base">
-          {site.name}, software engineer, founder and entrepreneur in {site.location.split(",")[0]}.
+          {site.name}, technopreneur and software engineer. Based in {site.location.split(",")[0]}.
         </motion.p>
 
         {/* Headline */}
@@ -61,8 +61,8 @@ export function Hero() {
                 {...fade(0.75)}
                 className="max-w-[34rem] text-pretty text-lg leading-relaxed text-muted md:text-[1.375rem] md:leading-[1.5]"
               >
-                Products, websites, companies, and a book on surviving the internet. Everything I make comes back to
-                one question: <span className="text-fg">can people trust what they find online?</span>
+                I build technology companies that solve real problems: software, AI, cybersecurity, clean energy and
+                cross-border commerce. <span className="text-fg">Rooted in Africa, built for the world.</span>
               </motion.p>
 
               <motion.div {...fade(0.85)} className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">

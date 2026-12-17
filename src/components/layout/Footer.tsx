@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, site } from "@/content/site";
+import { navLinks, site, socials } from "@/content/site";
 import { BackToTop } from "./BackToTop";
 
 export function Footer() {
@@ -40,6 +40,15 @@ export function Footer() {
               </a>
             </li>
             <li className="text-muted">{site.location}</li>
+          </ul>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px]" aria-label="Social profiles">
+            {socials.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="me noopener noreferrer" className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent">
+                  {s.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

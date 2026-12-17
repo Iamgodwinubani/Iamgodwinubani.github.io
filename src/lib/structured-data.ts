@@ -1,6 +1,6 @@
 import { book } from "@/content/book";
 import { isOwnCompany, projects, type Project } from "@/content/projects";
-import { site } from "@/content/site";
+import { site, socials } from "@/content/site";
 
 /**
  * schema.org structured data (JSON-LD) for search engines.
@@ -29,15 +29,18 @@ export function siteGraph() {
         image: abs(site.portrait ?? "/opengraph-image.png"),
         email: `mailto:${site.email}`,
         telephone: site.phone.replace(/\s/g, ""),
-        jobTitle: "Software Engineer, Founder & Entrepreneur",
+        sameAs: socials.map((s) => s.href),
+        jobTitle: "Technopreneur, Software Engineer & Business Leader",
         description: site.description,
         address: { "@type": "PostalAddress", addressLocality: "Shenzhen", addressCountry: "CN" },
         knowsAbout: [
           "Software engineering",
-          "Web development",
-          "Product design",
-          "Digital trust and verification",
-          "Online safety",
+          "Artificial intelligence",
+          "Cybersecurity",
+          "Digital infrastructure",
+          "Renewable energy",
+          "Financial technology",
+          "Cross-border commerce",
           "Entrepreneurship",
         ],
         // Person has no "founder" property in schema.org; companies are linked via worksFor.
