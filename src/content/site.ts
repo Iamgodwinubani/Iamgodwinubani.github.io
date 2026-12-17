@@ -37,6 +37,11 @@ export const site = {
  * section, the footer, and the profile search engines read.
  */
 export const socials: { label: string; href: string }[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/godwinubani/" },
+  { label: "X", href: "https://x.com/iamgodwinubani" },
+  { label: "Instagram", href: "https://www.instagram.com/iamgodwinubani/" },
+  { label: "TikTok", href: "https://www.tiktok.com/@iamgodwinubani" },
+  { label: "Facebook", href: "https://www.facebook.com/iamgodwinubani" },
   { label: "GitHub", href: "https://github.com/Iamgodwinubani" },
 ];
 
