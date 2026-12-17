@@ -46,12 +46,9 @@ The PDF is `public/books/shield-up-defending-your-digital-world.pdf` and the cov
 
 The image shown when the site is shared is `src/app/opengraph-image.png` (1200×630). Replace that file to change it.
 
-## Contact form
+## Contact and socials
 
-The site is fully static (hosted on GitHub Pages), so the form works without a server:
-
-- **Default:** submitting opens the visitor's email app with their message already filled in, addressed to you.
-- **Optional, direct sending:** create a free form at [Formspree](https://formspree.io), copy its endpoint (e.g. `https://formspree.io/f/abcdwxyz`), and put it in a `.env.local` file as `NEXT_PUBLIC_CONTACT_ENDPOINT=...`, then run `npm run deploy`. Messages will then go straight to your inbox.
+The Contact section shows your email, phone, location and social profiles. To add or change a social profile, edit the `socials` list in `src/content/site.ts`.
 
 ## Deploying (GitHub Pages)
 
@@ -76,7 +73,7 @@ src/
     layout/             navigation, footer
     sections/           homepage sections (Hero, Work, About, …)
     projects/           product visuals (one per product)
-    contact/            contact form and copy-email button
+    contact/            copy-email button
     ui/                 shared building blocks
   content/              all editable text
   lib/                  form validation
