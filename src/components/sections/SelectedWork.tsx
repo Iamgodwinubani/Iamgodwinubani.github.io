@@ -14,17 +14,21 @@ export function SelectedWork() {
         intro="A company I founded, one I lead as CTO, and websites for businesses across Nigeria, Tanzania and China."
       />
 
-      <ul className="mt-16 md:mt-24">
+      {/* Phones: a sideways swipe row with the next card peeking in. Desktop: a stacked list. */}
+      <ul
+        aria-label="Projects"
+        className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mt-24 md:block md:snap-none md:overflow-visible md:px-0 md:pb-0"
+      >
         {projects.map((project, i) => {
           const flip = i % 2 === 1;
           return (
             <li
               key={project.slug}
-              className="group/card relative grid gap-8 border-t border-line py-12 first:border-t-0 md:grid-cols-12 md:gap-6 md:py-20"
+              className="group/card relative grid w-[84%] shrink-0 snap-start content-start gap-6 rounded-2xl border border-line bg-bg-2 p-4 sm:w-[70%] md:w-auto md:grid-cols-12 md:gap-6 md:rounded-none md:border-x-0 md:border-b-0 md:bg-transparent md:p-0 md:py-20 md:first:border-t-0"
             >
               {/* Text */}
               <div
-                className={`flex flex-col justify-between gap-10 md:col-span-5 ${flip ? "md:order-2 md:col-start-8" : ""}`}
+                className={`flex flex-col justify-between gap-8 md:col-span-5 md:gap-10 ${flip ? "md:order-2 md:col-start-8" : ""}`}
               >
                 <div>
                   <p className="flex flex-wrap items-center gap-3 text-[13px]">
@@ -37,7 +41,7 @@ export function SelectedWork() {
                     </span>
                     <span style={{ color: project.color }}>{project.category}</span>
                   </p>
-                  <h3 className="mt-6 text-[clamp(2.75rem,6vw,5rem)] font-medium leading-none tracking-[-0.05em] text-fg">
+                  <h3 className="mt-5 text-[clamp(2.25rem,6vw,5rem)] font-medium leading-none tracking-[-0.05em] text-fg">
                     {/* Stretched link: the whole card opens the case study */}
                     <Link
                       href={`/work/${project.slug}`}
@@ -46,7 +50,7 @@ export function SelectedWork() {
                       {project.name}
                     </Link>
                   </h3>
-                  <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted">{project.summary}</p>
+                  <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-muted md:mt-6 md:text-lg">{project.summary}</p>
                 </div>
 
                 <div className="flex flex-col gap-8">
@@ -85,7 +89,7 @@ export function SelectedWork() {
               </div>
 
               {/* Visual */}
-              <div className={`md:col-span-7 ${flip ? "md:order-1 md:col-start-1" : "md:col-start-6"}`}>
+              <div className={`order-first md:col-span-7 ${flip ? "md:order-1 md:col-start-1" : "md:order-none md:col-start-6"}`}>
                 <div className="overflow-hidden">
                   <ProjectVisual
                     project={project}

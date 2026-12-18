@@ -174,3 +174,11 @@ main[id],
     opacity: 0;
   }
 }
+
+/* Hide the scrollbar on swipeable rows (still scrollable by touch, trackpad and keys) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
