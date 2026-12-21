@@ -1,15 +1,14 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary";
 
 const base =
-  "group relative inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 text-[15px] font-medium tracking-[-0.01em] transition-[background-color,color,border-color,transform] duration-300 ease-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+  "group relative inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 text-base font-medium tracking-[-0.01em] transition-[background-color,color,border-color,transform] duration-300 ease-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-fg text-bg hover:bg-accent",
-  secondary: "border border-line-strong text-fg hover:border-fg/40 hover:bg-white/[0.04]",
-  ghost: "px-0 text-fg hover:text-accent",
+  primary: "bg-accent text-bg hover:bg-accent-strong",
+  secondary: "border border-line-strong bg-bg text-fg hover:border-fg",
 };
 
 export function buttonClasses(variant: Variant = "primary", className = "") {

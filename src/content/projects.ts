@@ -4,11 +4,10 @@
  * Images live in /public/images/projects.
  */
 
-export type ProjectKind = "Founder" | "CTO" | "Client";
+export type ProjectKind = "Founder" | "Co-founder" | "CTO" | "Client";
 
 export type Project = {
   slug: string;
-  index: string;
   name: string;
   kind: ProjectKind;
   category: string;
@@ -18,13 +17,20 @@ export type Project = {
   overview: string[];
   focus: { title: string; body: string }[];
   tags: string[];
-  role: string;
-  /** CSS colour for the project identity */
+  /** Project colour. Used for text, so keep it dark enough to read on white. */
   color: string;
   /** Project image in /public, with its pixel size, or null for a placeholder */
   screenshot: { src: string; width: number; height: number } | null;
   /** Live website, or null */
   link: string | null;
+};
+
+/** How each kind of project is described on its own page. */
+export const kindLabel: Record<ProjectKind, string> = {
+  Founder: "I founded this",
+  "Co-founder": "I co-founded this",
+  CTO: "I’m the CTO",
+  Client: "Client work",
 };
 
 /** A company Godwin founded or leads (not client work). */
@@ -34,8 +40,40 @@ const SHOT = { width: 1248, height: 815 };
 
 export const projects: Project[] = [
   {
+    slug: "chicktrybe",
+    name: "ChickTrybe",
+    kind: "Co-founder",
+    category: "Poultry Farming Platform",
+    summary: "Buy day-old chicks and own them while a farm in Abia State raises them for you. Follow their growth online.",
+    overview: [
+      "Plenty of people would love to own poultry, but they don't have the land, the time or the farming experience. With ChickTrybe, you buy the chicks and our farm in Umuahia raises them for 56 days.",
+      "You can follow your birds the whole way: their weight, health checks and vaccinations are all on your own flock page. When they're grown, you decide what happens to them.",
+    ],
+    focus: [
+      {
+        title: "Start small",
+        body: "You can begin with a single chick. The full cost is shown before you pay.",
+      },
+      {
+        title: "Watch them grow",
+        body: "Weekly weights and health records are posted to your flock page.",
+      },
+      {
+        title: "Looked after by vets",
+        body: "Every house is inspected weekly, and vaccinations follow a set schedule.",
+      },
+      {
+        title: "You choose at harvest",
+        body: "Sell the birds back, put the money into a new batch, or collect them from the farm.",
+      },
+    ],
+    tags: ["Agriculture", "Poultry", "Nigeria", "Web platform"],
+    color: "#2f6b2f",
+    screenshot: { src: "/images/projects/chicktrybe.webp", width: 1600, height: 896 },
+    link: "https://chicktrybe.com/",
+  },
+  {
     slug: "vetted",
-    index: "01",
     name: "Vetted",
     kind: "Founder",
     category: "Trust & Verification Platform",
@@ -63,14 +101,12 @@ export const projects: Project[] = [
       },
     ],
     tags: ["Digital Trust", "Verification", "Fraud Prevention", "Marketplace Safety"],
-    role: "Founder. Product, design and engineering",
-    color: "#c8f25e",
+    color: "#4d7a00",
     screenshot: { src: "/images/projects/vetted.webp", ...SHOT },
     link: "https://vetted.page/",
   },
   {
     slug: "saphy-creative",
-    index: "02",
     name: "Saphy Creative",
     kind: "CTO",
     category: "Brand & Creative Studio",
@@ -98,14 +134,12 @@ export const projects: Project[] = [
       },
     ],
     tags: ["Branding", "Strategy", "Content", "Creative Studio"],
-    role: "CTO",
-    color: "#9b5cf6",
+    color: "#7c3aed",
     screenshot: { src: "/images/projects/saphy-creative.webp", ...SHOT },
     link: "https://saphycreative.com/",
   },
   {
     slug: "de-jeo",
-    index: "03",
     name: "De Jeo",
     kind: "Client",
     category: "Hospital & Scientific Supply",
@@ -133,14 +167,12 @@ export const projects: Project[] = [
       },
     ],
     tags: ["E-commerce", "Healthcare", "Catalogue", "Order Tracking"],
-    role: "Client project",
-    color: "#4f8df5",
+    color: "#2563d9",
     screenshot: { src: "/images/projects/de-jeo.webp", ...SHOT },
     link: "https://www.dejeosupplies.com/",
   },
   {
     slug: "enz-international",
-    index: "04",
     name: "ENZ International",
     kind: "Client",
     category: "China Sourcing & Inspection",
@@ -168,14 +200,12 @@ export const projects: Project[] = [
       },
     ],
     tags: ["Sourcing", "Manufacturing", "Inspection", "B2B"],
-    role: "Client project",
-    color: "#d8a531",
+    color: "#8f6400",
     screenshot: { src: "/images/projects/enz-international.webp", ...SHOT },
     link: "https://www.enzinternational.co/",
   },
   {
     slug: "flamix-china",
-    index: "05",
     name: "Flamix China",
     kind: "Client",
     category: "Sourcing, Logistics & Education",
@@ -203,8 +233,7 @@ export const projects: Project[] = [
       },
     ],
     tags: ["Sourcing", "Logistics", "Education", "Tanzania–China"],
-    role: "Client project",
-    color: "#f07a2a",
+    color: "#b84a08",
     screenshot: { src: "/images/projects/flamix-china.webp", ...SHOT },
     link: "https://flamixchina.com/",
   },

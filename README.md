@@ -1,8 +1,8 @@
 # godwinubani.me
 
-Personal website of Godwin Ubani: Software Engineer, Founder and Entrepreneur.
+Personal website of Godwin Ubani: technopreneur and software engineer.
 
-Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Motion and Lucide icons.
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4 and Lucide icons.
 
 ## Run it
 
@@ -18,21 +18,18 @@ All text lives in three files. Edit the words between the quotes and save.
 
 | What | File |
 | --- | --- |
-| Name, email, phone, location, availability text, portrait | `src/content/site.ts` |
-| The four projects (descriptions, focus areas, tags, website links) | `src/content/projects.ts` |
+| Name, email, phone, location, photos, social links | `src/content/site.ts` |
+| The projects (descriptions, focus areas, tags, website links) | `src/content/projects.ts` |
 | The book (description, chapters, page count) | `src/content/book.ts` |
-| About text, expertise, technology list, approach steps | `src/content/profile.ts` |
+| About text and "What I do" | `src/content/profile.ts` |
 
-### Add your portrait photo
+### Photos
 
-1. Save your photo as `public/images/portrait.jpg`. Portrait orientation works best, 1200×1500 or larger.
-2. In `src/content/site.ts`, change `portrait: null` to `portrait: "/images/portrait.jpg"`.
-
-The photo then appears in the hero and the About section.
+The two photos are `public/images/portrait-hero.webp` (top of the page) and `public/images/portrait-about.jpg` (About). To change one, add a 4:5 photo to that folder and update its path in `src/content/site.ts`.
 
 ### Product images
 
-Each product's image lives in `public/images/projects/` (e.g. `pavlo.webp`). To replace one:
+Each product's image lives in `public/images/projects/` (e.g. `vetted.webp`). To replace one:
 
 1. Save the new image there (WebP, PNG or JPG; at least 1600px wide looks sharpest).
 2. In `src/content/projects.ts`, update that product's `screenshot` with the file path and its width and height in pixels.
@@ -40,7 +37,7 @@ Each product's image lives in `public/images/projects/` (e.g. `pavlo.webp`). To 
 
 ### The book
 
-The PDF is `public/books/shield-up-defending-your-digital-world.pdf` and the cover is `public/images/shield-up-cover.webp`. To publish a new edition, replace the PDF with the new file under the same name, then update the page count in `src/content/book.ts`. "Read the book" opens the PDF in the browser and "Download PDF" saves it to the visitor's device.
+The PDF is `public/books/shield-up-defending-your-digital-world.pdf` and the cover is `public/images/shield-up-cover.webp`. To publish a new edition, replace the PDF with the new file under the same name, then update the page count in `src/content/book.ts`. "Read the book" opens the PDF in the browser and "Download" saves it to the visitor's device.
 
 ### Social sharing image
 
@@ -76,5 +73,5 @@ src/
     contact/            copy-email button
     ui/                 shared building blocks
   content/              all editable text
-  lib/                  form validation
+  lib/                  search engine data
 ```

@@ -5,7 +5,6 @@
 export const site = {
   name: "Godwin Ubani",
   fullName: "Godwin Ubani Onyemuwa",
-  wordmark: "GODWIN UBANI",
   roles: ["Technopreneur", "Software Engineer", "Business Leader"],
   title: "Godwin Ubani — Technopreneur & Software Engineer",
   description:
@@ -15,26 +14,22 @@ export const site = {
   phone: "",
   phoneHref: "tel:",
   location: "Shenzhen, China",
-  timezone: "Asia/Shanghai",
-  availability: "Available for select opportunities",
   tagline: "Building things that move ideas forward.",
 
   /**
    * Portrait photograph.
-   * To use your real photo: place it at /public/images/portrait.jpg
-   * (portrait orientation, ideally 1200×1500 or larger) and set the value
-   * below to "/images/portrait.jpg". Leave as null to show the placeholder.
+   * To change it, put a 4:5 photo in /public/images and update the path below.
    */
-  portrait: "/images/portrait.jpg" as string | null,
+  portrait: "/images/portrait-hero.webp",
   portraitAlt: "Portrait of Godwin Ubani",
   /** Second photograph, used in the About section. */
-  portraitAbout: "/images/portrait-about.jpg" as string | null,
+  portraitAbout: "/images/portrait-about.jpg",
   portraitAboutAlt: "Godwin Ubani testing hardware at a technology store",
 } as const;
 
 /**
  * Social profiles. Add one line per profile; it appears in the contact
- * section, the footer, and the profile search engines read.
+ * section and the profile search engines read.
  */
 export const socials: { label: string; href: string }[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/godwinubani/" },

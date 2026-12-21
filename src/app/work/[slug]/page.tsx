@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { getAdjacentProjects, getProject, projects } from "@/content/projects";
+import { getAdjacentProjects, getProject, kindLabel, projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
-import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { projectSchema } from "@/lib/structured-data";
@@ -46,159 +45,96 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const { prev, next } = getAdjacentProjects(project.slug);
 
   return (
-    <article className="pt-[calc(var(--nav-h)+40px)] md:pt-[calc(var(--nav-h)+64px)]">
+    <article className="pt-[calc(var(--nav-h)+16px)] md:pt-[calc(var(--nav-h)+32px)]">
       <JsonLd data={projectSchema(project)} />
       <div className="container-page">
-        <Reveal>
-          <Link
-            href="/#work"
-            className="group inline-flex items-center gap-2 text-[14px] text-muted transition-colors hover:text-fg"
-          >
-            <ArrowLeft size={15} strokeWidth={1.75} className="transition-transform duration-300 group-hover:-translate-x-0.5" aria-hidden />
-            All work
-          </Link>
-        </Reveal>
+        <Link
+          href="/#work"
+          className="inline-flex items-center gap-2 py-2 text-base text-muted transition-colors hover:text-fg"
+        >
+          <ArrowLeft size={18} strokeWidth={1.75} aria-hidden />
+          All work
+        </Link>
 
-        {/* Title block */}
-        <header className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-6">
-          <div className="md:col-span-8">
-            <Reveal delay={0.05}>
-              <p className="flex flex-wrap items-center gap-3 text-[14px]">
-                <span className="text-muted">{project.kind === "Client" ? "Client work" : project.kind === "Founder" ? "I founded this" : "I’m the CTO"}</span>
-                <span className="h-px w-8 bg-line-strong" aria-hidden />
-                <span style={{ color: project.color }}>{project.category}</span>
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h1 className="mt-6 text-[clamp(3.5rem,12vw,11rem)] font-medium leading-[0.9] tracking-[-0.06em] text-fg">
-                {project.name}
-                <span style={{ color: project.color }}>.</span>
-              </h1>
-            </Reveal>
+        <header className="mt-6 grid gap-6 md:mt-10 md:grid-cols-12 md:items-end md:gap-8">
+          <div className="md:col-span-7">
+            <p className="text-base md:text-lg" style={{ color: project.color }}>
+              {project.category}
+            </p>
+            <h1 className="mt-2 text-balance text-[clamp(2.75rem,7vw,6rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg">
+              {project.name}
+            </h1>
           </div>
-          <Reveal delay={0.15} className="self-end md:col-span-4">
+          <div className="md:col-span-5">
             <p className="text-pretty text-lg leading-relaxed text-muted md:text-xl">{project.summary}</p>
             {project.link ? (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClasses("primary", "mt-8")}
-              >
-                <span>Visit {project.name}</span>
-                <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden className="transition-transform duration-300 ease-expo group-hover:-translate-y-px group-hover:translate-x-0.5" />
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "mt-6")}>
+                Visit {project.name}
+                <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden />
               </a>
             ) : null}
-          </Reveal>
+          </div>
         </header>
 
-        {/* Visual */}
-        <Reveal delay={0.2} className="mt-14 md:mt-20">
-          <ProjectVisual project={project} priority />
-          <p className="label-sm mt-3 text-subtle">
-            {project.screenshot ? `${project.name} website` : "Image coming soon"}
-          </p>
-        </Reveal>
+        <ProjectVisual project={project} priority className="mt-10 rounded-xl md:mt-14 md:rounded-2xl" />
 
-        {/* Details */}
-        <div className="mt-20 grid gap-14 md:mt-32 md:grid-cols-12 md:gap-6">
-          <Reveal className="md:col-span-4">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-6 md:grid-cols-1">
-              <div>
-                <dt className="label-sm text-subtle">Category</dt>
-                <dd className="mt-2 text-[15px] text-fg">{project.category}</dd>
-              </div>
-              <div>
-                <dt className="label-sm text-subtle">Role</dt>
-                <dd className="mt-2 text-[15px] text-fg">{project.role}</dd>
-              </div>
-              <div>
-                <dt className="label-sm text-subtle">Type</dt>
-                <dd className="mt-2 flex items-center gap-2 text-[15px] text-fg">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: project.color }} aria-hidden />
-                  {project.kind === "Client" ? "Client work" : project.kind === "Founder" ? "My company" : "I lead technology as CTO"}
-                </dd>
-              </div>
-              <div>
-                <dt className="label-sm text-subtle">Areas</dt>
-                <dd className="mt-2 text-[15px] text-fg">{project.tags.join(", ")}</dd>
-              </div>
-              {project.link ? (
-                <div className="col-span-2 md:col-span-1">
-                  <dt className="label-sm text-subtle">Website</dt>
-                  <dd className="mt-2">
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[15px] text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
-                      Visit {project.name}
-                            <ArrowUpRight size={14} aria-hidden />
-                    </a>
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
-          </Reveal>
+        <div className="mt-12 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-8">
+          <dl className="grid grid-cols-2 content-start gap-6 md:col-span-4 md:grid-cols-1">
+            <div>
+              <dt className="text-[15px] text-subtle">My part</dt>
+              <dd className="mt-1 text-base text-fg">{kindLabel[project.kind]}</dd>
+            </div>
+            <div>
+              <dt className="text-[15px] text-subtle">Areas</dt>
+              <dd className="mt-1 text-base text-fg">{project.tags.join(", ")}</dd>
+            </div>
+          </dl>
 
-          <div className="md:col-span-7 md:col-start-6">
-            <Reveal>
-              <h2 className="label-sm text-subtle">The story</h2>
-            </Reveal>
-            <div className="mt-6 space-y-6">
-              {project.overview.map((p, i) => (
-                <Reveal key={i} delay={0.05 * i}>
-                  <p className={`text-pretty leading-[1.45] tracking-[-0.02em] ${i === 0 ? "text-2xl text-fg md:text-[2rem]" : "text-lg text-muted md:text-xl"}`}>
-                    {p}
-                  </p>
-                </Reveal>
+          <section aria-labelledby="story-title" className="md:col-span-7 md:col-start-6">
+            <h2 id="story-title" className="text-3xl font-semibold tracking-[-0.03em] text-fg">
+              The story
+            </h2>
+            <div className="mt-4 space-y-5 text-pretty text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
+              {project.overview.map((p) => (
+                <p key={p}>{p}</p>
               ))}
             </div>
-          </div>
+          </section>
         </div>
 
-        {/* Focus areas */}
-        <section aria-labelledby="focus-title" className="mt-24 md:mt-36">
-          <Reveal>
-            <h2 id="focus-title" className="label-sm border-t border-line pt-6 text-subtle">
-              What it does
-            </h2>
-          </Reveal>
-          <ul className="mt-10 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
-            {project.focus.map((item, i) => (
-              <Reveal as="li" key={item.title} delay={0.05 * i} className="group bg-bg p-7 md:p-10">
-                <span className="block h-2 w-2 rounded-full" style={{ background: project.color }} aria-hidden />
-                <h3 className="mt-8 text-2xl font-medium tracking-[-0.03em] text-fg md:mt-12 md:text-3xl">{item.title}</h3>
-                <p className="mt-3 max-w-sm text-pretty leading-relaxed text-muted">{item.body}</p>
-              </Reveal>
+        <section aria-labelledby="focus-title" className="mt-16 md:mt-24">
+          <h2 id="focus-title" className="text-3xl font-semibold tracking-[-0.03em] text-fg">
+            What it does
+          </h2>
+          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
+            {project.focus.map((item) => (
+              <li key={item.title} className="border-t border-line py-6">
+                <h3 className="text-xl font-semibold tracking-[-0.02em] text-fg">{item.title}</h3>
+                <p className="mt-2 max-w-md text-pretty text-lg leading-relaxed text-muted">{item.body}</p>
+              </li>
             ))}
           </ul>
         </section>
 
-        {/* CTA */}
-        <Reveal className="mt-24 flex flex-col items-start justify-between gap-8 border-t border-line pt-10 md:mt-36 md:flex-row md:items-center">
-          <p className="max-w-lg text-pretty text-2xl font-medium tracking-[-0.03em] text-fg md:text-3xl">
-            Building something like {project.name}? Let’s talk.
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl bg-bg-2 p-6 md:mt-20 md:flex-row md:items-center md:p-10">
+          <p className="text-pretty text-2xl font-semibold tracking-[-0.025em] text-fg md:text-3xl">
+            Building something like {project.name}?
           </p>
-          <ButtonLink href="/#contact" icon={<ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />}>
+          <ButtonLink href="/#contact" className="shrink-0">
             Talk to me
           </ButtonLink>
-        </Reveal>
+        </div>
 
-        {/* Prev / next */}
-        <nav aria-label="More projects" className="mt-20 grid border-t border-line sm:grid-cols-2">
+        <nav aria-label="More projects" className="my-12 grid grid-cols-2 gap-6 md:my-20">
           {[
             { label: "Previous", p: prev },
             { label: "Next", p: next },
-          ].map(({ label, p }, i) => (
-            <Link
-              key={label}
-              href={`/work/${p.slug}`}
-              className={`group flex flex-col gap-3 py-10 ${i === 1 ? "border-t border-line sm:border-l sm:border-t-0 sm:pl-10 sm:text-right" : "sm:pr-10"}`}
-            >
-              <span className="label-sm text-subtle">{label} project</span>
-              <span className="text-4xl font-medium tracking-[-0.045em] text-fg transition-colors duration-300 md:text-5xl" >
-                <span className="transition-colors duration-300 group-hover:text-[var(--hover)]" style={{ ["--hover" as string]: p.color }}>
-                  {p.name}
-                </span>
+          ].map(({ label, p }) => (
+            <Link key={label} href={`/work/${p.slug}`} className="group py-2 last:text-right">
+              <span className="block text-[15px] text-subtle">{label}</span>
+              <span className="mt-1 block text-xl font-semibold tracking-[-0.03em] text-fg group-hover:text-accent md:text-3xl">
+                {p.name}
               </span>
-              <span className="text-[14px] text-muted">{p.category}</span>
             </Link>
           ))}
         </nav>

@@ -30,7 +30,7 @@ export function CopyEmail() {
       ) : (
         <Copy size={15} strokeWidth={1.75} aria-hidden />
       )}
-      <span>{state === "copied" ? "Email copied" : state === "failed" ? "Copy failed — select manually" : "Copy email"}</span>
+      <span>{state === "copied" ? "Email copied" : state === "failed" ? "Couldn’t copy, use Email me" : "Copy email"}</span>
       <span className="sr-only" role="status" aria-live="polite">
         {state === "copied" ? "Email address copied to clipboard" : ""}
       </span>

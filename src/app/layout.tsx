@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import { site } from "@/content/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -28,6 +27,7 @@ export const metadata: Metadata = {
     "AI",
     "Cybersecurity",
     "Renewable energy",
+    "ChickTrybe",
     "Vetted",
     "Saphy Creative",
     "Shield Up book",
@@ -53,14 +53,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080A08",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}>
-      <body className="grain flex min-h-dvh flex-col">
+    <html lang="en" className={`${GeistSans.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col">
         <JsonLd data={siteGraph()} />
         <Navbar />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">

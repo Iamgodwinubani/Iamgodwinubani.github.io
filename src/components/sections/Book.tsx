@@ -4,7 +4,7 @@ import { book } from "@/content/book";
 import { buttonClasses } from "@/components/ui/Button";
 
 /**
- * The book. A full-bleed band in the cover's own blue light, so it reads
+ * The book. A full-width band in a pale tint of the cover's blue, so it reads
  * as a distinct object on the page rather than another project card.
  */
 export function Book() {
@@ -12,16 +12,9 @@ export function Book() {
     <section
       id="book"
       aria-labelledby="book-title"
-      className="relative mt-32 overflow-hidden border-y border-line bg-[#05070d] md:mt-48"
+      className="mt-20 bg-[#e9f0ff] md:mt-32"
     >
-      {/* Light from the cover's shield, falling across the band */}
-      <div
-        className="pointer-events-none absolute -left-40 top-1/2 h-[60rem] w-[60rem] -translate-y-1/2 rounded-full opacity-60 blur-3xl md:-left-20"
-        style={{ background: "radial-gradient(closest-side, rgba(56,122,255,0.28), rgba(56,122,255,0) 70%)" }}
-        aria-hidden
-      />
-
-      <div className="container-page relative grid gap-14 py-20 md:grid-cols-12 md:gap-6 md:py-32">
+      <div className="container-page grid gap-10 py-16 md:grid-cols-12 md:gap-8 md:py-24">
         {/* Cover */}
         <div className="md:col-span-5 lg:col-span-4">
           <a
@@ -37,31 +30,31 @@ export function Book() {
               height={book.cover.height}
               alt={book.coverAlt}
               sizes="(min-width: 1024px) 30vw, (min-width: 768px) 38vw, 20rem"
-              className="h-auto w-full rounded-[3px] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.06)] transition-transform duration-700 ease-expo group-hover/cover:-translate-y-1.5"
+              className="h-auto w-full rounded-[3px] shadow-[0_30px_60px_-20px_rgba(12,38,97,0.55)] transition-transform duration-700 ease-expo group-hover/cover:-translate-y-1.5"
             />
           </a>
         </div>
 
         {/* Copy */}
         <div className="flex flex-col md:col-span-7 md:col-start-6 lg:col-span-7 lg:col-start-6">
-          <p className="text-[15px] text-[#8fb2ff]">My first book</p>
+          <p className="text-base text-[#1d4fb8] md:text-lg">My first book</p>
           <h2
             id="book-title"
-            className="mt-4 text-[clamp(3.25rem,9vw,8rem)] font-semibold uppercase leading-[0.86] tracking-[-0.04em] text-fg"
+            className="mt-2 text-[clamp(3rem,7.5vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[#0c2661]"
           >
             Shield Up
           </h2>
-          <p className="mt-5 max-w-xl text-pretty text-xl leading-snug tracking-[-0.02em] text-fg/85 md:text-2xl">
+          <p className="mt-5 max-w-xl text-pretty text-xl leading-snug tracking-[-0.02em] text-fg md:text-2xl">
             Defending your digital world. {book.subtitle}.
           </p>
 
-          <div className="mt-10 max-w-[38rem] space-y-5 text-pretty text-[17px] leading-[1.65] text-muted md:text-lg">
+          <div className="mt-8 max-w-[38rem] space-y-5 text-pretty text-[17px] leading-[1.65] text-muted md:text-lg">
             <p>{book.intro}</p>
             <p>{book.body}</p>
           </div>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={book.pdf} target="_blank" rel="noopener" className={buttonClasses("primary")}>
+            <a href={book.pdf} target="_blank" rel="noopener" className={buttonClasses("primary", "!bg-[#1d4fb8] hover:!bg-[#0c2661]")}>
               <BookOpen size={16} strokeWidth={1.75} aria-hidden />
               <span>Read the book</span>
             </a>
@@ -72,13 +65,13 @@ export function Book() {
           </div>
 
           {/* Contents: a real sequence, so it keeps its chapter numbers */}
-          <div className="mt-16 border-t border-white/10 pt-6 md:mt-20">
-            <h3 className="text-[15px] font-medium text-fg">What&apos;s inside</h3>
-            <ol className="mt-6 grid gap-x-10 sm:grid-cols-2">
+          <div className="mt-12">
+            <h3 className="text-xl font-semibold text-fg">What&apos;s inside</h3>
+            <ol className="mt-3 grid gap-x-10 sm:grid-cols-2">
               {book.chapters.map((chapter, i) => (
-                <li key={chapter} className="flex items-baseline gap-4 border-b border-white/[0.07] py-3 text-[15px]">
-                  <span className="w-5 shrink-0 tabular-nums text-[#8fb2ff]">{i + 1}</span>
-                  <span className="text-fg/90">{chapter}</span>
+                <li key={chapter} className="flex items-baseline gap-4 border-b border-[#1d4fb8]/20 py-3 text-base">
+                  <span className="w-5 shrink-0 tabular-nums text-[#1d4fb8]">{i + 1}</span>
+                  <span className="text-fg">{chapter}</span>
                 </li>
               ))}
             </ol>

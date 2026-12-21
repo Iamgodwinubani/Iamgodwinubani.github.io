@@ -3,15 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { navLinks, site } from "@/content/site";
-import { AvailabilityBadge } from "./AvailabilityBadge";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Navbar() {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [observed, setActive] = useState<string>("top");
@@ -41,6 +36,7 @@ export function Navbar() {
     const el = document.getElementById(id);
     if (!el) return;
     const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 80;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   };
 
@@ -48,7 +44,7 @@ export function Navbar() {
     scrollToIdRef.current = scrollToId;
   });
 
-  // Subtle background once the page scrolls
+  // Hairline under the bar once the page scrolls
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -102,32 +98,25 @@ export function Navbar() {
     <>
       <a
         href="#main"
-        className="label-sm fixed left-4 top-3 z-[70] -translate-y-20 rounded-full bg-fg px-4 py-2 text-bg transition-transform focus:translate-y-0"
+        className="fixed left-4 top-3 z-[70] -translate-y-20 rounded-full bg-fg px-4 py-2 text-bg transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          scrolled || open
-            ? "border-b border-line bg-bg/80 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 border-b bg-bg ${scrolled || open ? "border-line" : "border-transparent"}`}
       >
         <nav aria-label="Primary" className="container-page flex h-[var(--nav-h)] items-center justify-between">
           <Link
             href="/#top"
             onClick={(e) => goTo(e, "top")}
-            className="group flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.18em] text-fg"
-            aria-label={`${site.name} — home`}
+            className="group flex items-center gap-2.5 text-lg font-semibold tracking-[-0.02em] text-fg"
+            aria-label={`${site.name}, home`}
           >
-            <span className="inline-block h-2 w-2 bg-accent transition-transform duration-500 ease-expo group-hover:rotate-45" aria-hidden />
-            {site.wordmark}
+            <span className="inline-block h-2.5 w-2.5 bg-accent transition-transform duration-500 ease-expo group-hover:rotate-45" aria-hidden />
+            {site.name}
           </Link>
 
           <div className="hidden items-center gap-10 md:flex">
-            <span className="hidden lg:block">
-              <AvailabilityBadge />
-            </span>
             <ul className="flex items-center gap-1">
               {navLinks.map((link) => {
                 const isActive = active === link.id;
@@ -137,19 +126,11 @@ export function Navbar() {
                       href={link.href}
                       onClick={(e) => goTo(e, link.id)}
                       aria-current={isActive ? "location" : undefined}
-                      className={`relative rounded-full px-3.5 py-2 text-[14px] transition-colors duration-300 ${
-                        isActive ? "text-fg" : "text-muted hover:text-fg"
+                      className={`rounded-full px-3.5 py-2.5 text-[15px] transition-colors duration-300 ${
+                        isActive ? "bg-bg-2 text-fg" : "text-muted hover:text-fg"
                       }`}
                     >
-                      {isActive ? (
-                        <motion.span
-                          layoutId="nav-active"
-                          className="absolute inset-0 rounded-full bg-white/[0.06]"
-                          transition={{ duration: reduce ? 0 : 0.5, ease: EASE }}
-                          aria-hidden
-                        />
-                      ) : null}
-                      <span className="relative">{link.label}</span>
+                      {link.label}
                     </Link>
                   </li>
                 );
@@ -166,60 +147,35 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
           >
             <span
-              className={`absolute h-px w-5 bg-fg transition-transform duration-500 ease-expo ${open ? "rotate-45" : "-translate-y-[4px]"}`}
+              className={`absolute h-0.5 w-6 bg-fg transition-transform duration-500 ease-expo ${open ? "rotate-45" : "-translate-y-[4px]"}`}
             />
             <span
-              className={`absolute h-px w-5 bg-fg transition-transform duration-500 ease-expo ${open ? "-rotate-45" : "translate-y-[4px]"}`}
+              className={`absolute h-0.5 w-6 bg-fg transition-transform duration-500 ease-expo ${open ? "-rotate-45" : "translate-y-[4px]"}`}
             />
           </button>
         </nav>
       </header>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id="mobile-menu"
-            key="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col bg-bg pt-[var(--nav-h)] md:hidden"
-          >
-            <ul className="container-page flex flex-1 flex-col justify-center gap-1">
-              {navLinks.map((link, i) => (
-                <motion.li
-                  key={link.id}
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: EASE, delay: 0.05 + i * 0.05 }}
-                  className="border-b border-line"
+      {open ? (
+        <div id="mobile-menu" className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-bg pt-[var(--nav-h)] md:hidden">
+          <ul className="container-page pt-6">
+            {navLinks.map((link) => (
+              <li key={link.id} className="border-b border-line">
+                <Link
+                  href={link.href}
+                  onClick={(e) => goTo(e, link.id)}
+                  className="block py-4 text-3xl font-semibold tracking-[-0.03em] text-fg active:text-accent"
                 >
-                  <Link
-                    href={link.href}
-                    onClick={(e) => goTo(e, link.id)}
-                    className="flex items-baseline justify-between py-5 text-[2.5rem] font-medium tracking-[-0.04em] text-fg active:text-accent"
-                  >
-                    {link.label}
-                    <span className="label-sm text-subtle">0{i + 1}</span>
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="container-page flex flex-col gap-3 pb-10"
-            >
-              <AvailabilityBadge />
-              <a href={`mailto:${site.email}`} className="text-[15px] text-muted">
-                {site.email}
-              </a>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <a href={`mailto:${site.email}`} className="container-page py-8 text-lg text-muted">
+            {site.email}
+          </a>
+        </div>
+      ) : null}
     </>
   );
 }

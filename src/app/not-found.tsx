@@ -4,14 +4,13 @@ import { ButtonLink } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <section className="container-page flex min-h-[70vh] flex-col justify-center pt-[var(--nav-h)]">
-      <p className="label-sm text-accent">404</p>
-      <h1 className="mt-6 max-w-[12ch] text-[clamp(3rem,9vw,7rem)] font-medium leading-[0.95] tracking-[-0.05em] text-fg">
-        Nothing here. Yet.
+      <h1 className="text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-none tracking-[-0.05em] text-fg">
+        Page not found
       </h1>
-      <p className="mt-6 max-w-md text-lg text-muted">This page doesn&apos;t exist, or it moved. The good stuff is on the homepage.</p>
+      <p className="mt-6 max-w-md text-lg text-muted">This page doesn&apos;t exist, or it has moved.</p>
       <div className="mt-10">
         <ButtonLink href="/" variant="secondary" icon={<ArrowLeft size={16} strokeWidth={1.75} aria-hidden />}>
-          Back home
+          Go to the homepage
         </ButtonLink>
       </div>
     </section>
