@@ -1,4 +1,4 @@
-/** About and "What I do" content. Written in Godwin's own voice. */
+/** About and "What I bring to a company" content. Written in Godwin's own voice. */
 
 export const about = {
   /** Godwin's own bio, used as written. The first paragraph is shown large. */
@@ -16,6 +16,10 @@ export const about = {
 
 export const expertise = [
   {
+    title: "Building companies",
+    body: "I start companies, not just projects. I think about who pays, why they pay, and what brings them back.",
+  },
+  {
     title: "Engineering",
     body: "Web apps and platforms that hold up when real people start using them.",
   },
@@ -26,9 +30,5 @@ export const expertise = [
   {
     title: "Design and brand",
     body: "How it looks decides whether people trust it. I design interfaces and brands that earn that trust.",
-  },
-  {
-    title: "Building companies",
-    body: "I start companies, not just projects. I think about who pays, why they pay, and what brings them back.",
   },
 ];

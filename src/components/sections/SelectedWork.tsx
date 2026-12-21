@@ -10,7 +10,7 @@ export function SelectedWork() {
       <SectionHeader
         id="work-title"
         title="Things I've built"
-        intro="Companies I'm building, and websites I've made for businesses across Nigeria, Tanzania and China."
+        intro="Companies I'm building, and a few I've worked with because the fit was right."
       />
       <p className="mt-6 text-[15px] text-subtle md:hidden">Swipe to see all {projects.length} projects</p>
 

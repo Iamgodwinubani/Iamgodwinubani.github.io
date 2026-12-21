@@ -20,7 +20,7 @@ export const site = {
    * Portrait photograph.
    * To change it, put a 4:5 photo in /public/images and update the path below.
    */
-  portrait: "/images/portrait-hero.webp",
+  portrait: "/images/portrait-godwin.webp",
   portraitAlt: "Portrait of Godwin Ubani",
   /** Second photograph, used in the About section. */
   portraitAbout: "/images/portrait-about.jpg",

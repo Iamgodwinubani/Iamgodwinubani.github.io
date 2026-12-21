@@ -35,9 +35,9 @@ export function Hero() {
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/#work">See my work</ButtonLink>
+          <ButtonLink href="/#work">See what I&apos;ve built</ButtonLink>
           <ButtonLink href="/#contact" variant="secondary">
-            Talk to me
+            Get in touch
           </ButtonLink>
         </div>
 

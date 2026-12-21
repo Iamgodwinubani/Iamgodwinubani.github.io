@@ -21,11 +21,11 @@ All text lives in three files. Edit the words between the quotes and save.
 | Name, email, phone, location, photos, social links | `src/content/site.ts` |
 | The projects (descriptions, focus areas, tags, website links) | `src/content/projects.ts` |
 | The book (description, chapters, page count) | `src/content/book.ts` |
-| About text and "What I do" | `src/content/profile.ts` |
+| About text and "What I bring to a company" | `src/content/profile.ts` |
 
 ### Photos
 
-The two photos are `public/images/portrait-hero.webp` (top of the page) and `public/images/portrait-about.jpg` (About). To change one, add a 4:5 photo to that folder and update its path in `src/content/site.ts`.
+The two photos are `public/images/portrait-godwin.webp` (top of the page) and `public/images/portrait-about.jpg` (About). To change one, add a 4:5 photo to that folder and update its path in `src/content/site.ts`.
 
 ### Product images
 

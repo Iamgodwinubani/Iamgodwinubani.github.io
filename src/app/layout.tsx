@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "Saphy Creative",
     "Shield Up book",
     "Online safety guide",
-    "Web developer Shenzhen",
+    "Founder",
   ],
   category: "technology",
   alternates: { canonical: "/" },

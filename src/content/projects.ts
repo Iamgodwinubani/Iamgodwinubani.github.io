@@ -1,10 +1,10 @@
 /**
  * Selected work.
- * `kind` marks a company Godwin founded or leads as CTO, versus work for a client.
+ * `kind` marks a company Godwin founded or leads as CTO, versus a company he worked with.
  * Images live in /public/images/projects.
  */
 
-export type ProjectKind = "Founder" | "Co-founder" | "CTO" | "Client";
+export type ProjectKind = "Founder" | "Co-founder" | "CTO" | "Collaboration";
 
 export type Project = {
   slug: string;
@@ -30,11 +30,11 @@ export const kindLabel: Record<ProjectKind, string> = {
   Founder: "I founded this",
   "Co-founder": "I co-founded this",
   CTO: "I’m the CTO",
-  Client: "Client work",
+  Collaboration: "A company I worked with",
 };
 
-/** A company Godwin founded or leads (not client work). */
-export const isOwnCompany = (p: Project) => p.kind !== "Client";
+/** A company Godwin founded or leads (not a collaboration). */
+export const isOwnCompany = (p: Project) => p.kind !== "Collaboration";
 
 const SHOT = { width: 1248, height: 815 };
 
@@ -141,7 +141,7 @@ export const projects: Project[] = [
   {
     slug: "de-jeo",
     name: "De Jeo",
-    kind: "Client",
+    kind: "Collaboration",
     category: "Hospital & Scientific Supply",
     summary: "An online store for certified hospital and lab equipment, priced in Naira and delivered across Nigeria.",
     overview: [
@@ -174,7 +174,7 @@ export const projects: Project[] = [
   {
     slug: "enz-international",
     name: "ENZ International",
-    kind: "Client",
+    kind: "Collaboration",
     category: "China Sourcing & Inspection",
     summary: "Buying machinery from China, with clarity. Every order inspected before it ships.",
     overview: [
@@ -207,7 +207,7 @@ export const projects: Project[] = [
   {
     slug: "flamix-china",
     name: "Flamix China",
-    kind: "Client",
+    kind: "Collaboration",
     category: "Sourcing, Logistics & Education",
     summary: "A gateway between Tanzania and China, for products, shipping and scholarships.",
     overview: [

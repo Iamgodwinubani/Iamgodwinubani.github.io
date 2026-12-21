@@ -12,8 +12,8 @@ export function Contact() {
         <div className="md:col-span-6">
           <SectionHeader
             id="contact-title"
-            title="Have something worth building?"
-            intro="Tell me what you're working on. I read every message myself."
+            title="Think we'd be a good fit?"
+            intro="I'm building my own companies, and I work with others when the fit is right. Tell me what you're building. I read every message myself."
           />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={`mailto:${site.email}`} className={buttonClasses("primary")}>

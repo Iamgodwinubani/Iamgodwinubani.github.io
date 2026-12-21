@@ -118,10 +118,10 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
         <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl bg-bg-2 p-6 md:mt-20 md:flex-row md:items-center md:p-10">
           <p className="text-pretty text-2xl font-semibold tracking-[-0.025em] text-fg md:text-3xl">
-            Building something like {project.name}?
+            Think we&apos;d be a good fit?
           </p>
           <ButtonLink href="/#contact" className="shrink-0">
-            Talk to me
+            Get in touch
           </ButtonLink>
         </div>
 

@@ -4,7 +4,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 export function Expertise() {
   return (
     <section id="expertise" aria-labelledby="expertise-title" className="container-page pt-20 md:pt-32">
-      <SectionHeader id="expertise-title" title="What I do" />
+      <SectionHeader id="expertise-title" title="What I bring to a company" />
       <ul className="mt-8 grid gap-x-8 md:mt-12 md:grid-cols-2">
         {expertise.map((item) => (
           <li key={item.title} className="border-t border-line py-6 md:py-8">
