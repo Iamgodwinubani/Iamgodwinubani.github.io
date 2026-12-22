@@ -18,7 +18,7 @@ All text lives in three files. Edit the words between the quotes and save.
 
 | What | File |
 | --- | --- |
-| Name, email, phone, location, photos, social links | `src/content/site.ts` |
+| Name, email, location, photos, social links | `src/content/site.ts` |
 | The projects (descriptions, focus areas, tags, website links) | `src/content/projects.ts` |
 | The book (description, chapters, page count) | `src/content/book.ts` |
 | About text and "What I bring to a company" | `src/content/profile.ts` |
@@ -45,7 +45,7 @@ The image shown when the site is shared is `src/app/opengraph-image.png` (1200×
 
 ## Contact and socials
 
-The Contact section shows your email, phone, location and social profiles. To add or change a social profile, edit the `socials` list in `src/content/site.ts`.
+The Contact section shows your email, location and social profiles. To add or change a social profile, edit the `socials` list in `src/content/site.ts`.
 
 ## Links page (for social media bios)
 

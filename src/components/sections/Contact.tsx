@@ -28,9 +28,6 @@ export function Contact() {
             <a href={`mailto:${site.email}`} className={`block break-all py-2 ${link}`}>
               {site.email}
             </a>
-            <a href={site.phoneHref} className={`block py-2 ${link}`}>
-              {site.phone}
-            </a>
             <p className="py-2">{site.location}</p>
           </address>
 

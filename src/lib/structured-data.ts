@@ -28,7 +28,6 @@ export function siteGraph() {
         url: site.url,
         image: abs(site.portrait ?? "/opengraph-image.png"),
         email: `mailto:${site.email}`,
-        telephone: site.phone.replace(/\s/g, ""),
         sameAs: socials.map((s) => s.href),
         jobTitle: "Technopreneur, Software Engineer & Business Leader",
         description: site.description,

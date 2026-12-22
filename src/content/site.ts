@@ -11,8 +11,6 @@ export const site = {
     "Godwin Ubani is a technopreneur and software engineer building technology companies across software, AI, cybersecurity, clean energy and cross-border commerce.",
   url: "https://godwinubani.me",
   email: "iamgodwinubani@gmail.com",
-  phone: "",
-  phoneHref: "tel:",
   location: "Shenzhen, China",
   tagline: "Building things that move ideas forward.",
 

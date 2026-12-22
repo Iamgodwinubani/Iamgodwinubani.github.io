@@ -14,7 +14,6 @@ export function GET() {
     "TITLE:Technopreneur and Software Engineer",
     `ORG:${projects.filter(isOwnCompany).map((p) => p.name).join("\\, ")}`,
     `EMAIL;TYPE=INTERNET:${site.email}`,
-    `TEL;TYPE=CELL:${site.phoneHref.replace("tel:", "")}`,
     `ADR;TYPE=WORK:;;;${city};;;${country}`,
     `URL:${site.url}`,
     ...socials.map((s) => `X-SOCIALPROFILE;TYPE=${s.label.toLowerCase()}:${s.href}`),
