@@ -9,12 +9,15 @@ import { site, socials } from "@/content/site";
 
 const description = `The companies ${site.name} is building, the book Shield Up, and every way to reach me.`;
 
+// Setting openGraph here drops the site-wide image, so it is named again.
+const image = { url: "/opengraph-image.png", width: 1200, height: 630, alt: `${site.name}, technopreneur and software engineer` };
+
 export const metadata: Metadata = {
   title: "Links",
   description,
   alternates: { canonical: "/links/" },
-  openGraph: { title: `${site.name}: all my links`, description, url: "/links/", type: "profile" },
-  twitter: { card: "summary_large_image", title: `${site.name}: all my links`, description },
+  openGraph: { title: `${site.name}: all my links`, description, url: "/links/", type: "profile", images: [image] },
+  twitter: { card: "summary_large_image", title: `${site.name}: all my links`, description, images: [image] },
 };
 
 /** One page for social media bios: everything Godwin does, one tap away. */
