@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 
-/** Menu and footer around the main website pages. The links page goes without. */
+/** Menu and footer around the main website pages. */
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>

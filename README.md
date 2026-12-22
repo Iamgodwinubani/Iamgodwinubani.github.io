@@ -47,10 +47,6 @@ The image shown when the site is shared is `src/app/opengraph-image.png` (1200×
 
 The Contact section shows your email, location and social profiles. To add or change a social profile, edit the `socials` list in `src/content/site.ts`.
 
-## Links page (for social media bios)
-
-`godwinubani.me/links` shows your companies, book, social profiles and a "Save contact" button. It uses the same content files as the main site, so it updates by itself. The page is `src/app/links/page.tsx`.
-
 ## Deploying (GitHub Pages)
 
 The site is served by GitHub Pages from the `gh-pages` branch, which holds only the built files. The `main` branch holds the source.
