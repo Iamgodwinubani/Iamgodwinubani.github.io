@@ -1,8 +1,10 @@
 import { ArrowLeft } from "lucide-react";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { ButtonLink } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
+    <SiteShell>
     <section className="container-page flex min-h-[70vh] flex-col justify-center pt-[var(--nav-h)]">
       <h1 className="text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-none tracking-[-0.05em] text-fg">
         Page not found
@@ -14,5 +16,6 @@ export default function NotFound() {
         </ButtonLink>
       </div>
     </section>
+    </SiteShell>
   );
 }
