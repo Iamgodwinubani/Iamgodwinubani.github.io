@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Portrait } from "@/components/ui/Portrait";
 import { isOwnCompany, projects } from "@/content/projects";
-import { site } from "@/content/site";
+import { cta, site } from "@/content/site";
 import { book } from "@/content/book";
 
 const linkClasses =
-  "font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
+  "text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
 
 export function Hero() {
   const companies = projects.filter(isOwnCompany);
@@ -15,33 +15,27 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="container-page grid items-center gap-12 pt-[calc(var(--nav-h)+32px)] md:grid-cols-12 md:gap-8 md:pt-[calc(var(--nav-h)+48px)]"
+      className="container-page grid items-center gap-12 pt-24 md:grid-cols-12 md:gap-8"
     >
       <div className="md:col-span-7">
-        <p className="text-pretty text-base text-muted md:text-lg">
-          {site.name}, technopreneur and software engineer. Based in {site.location.split(",")[0]}.
-        </p>
+        <p className="title-3 text-muted">{site.name}, technopreneur and software engineer</p>
 
-        <h1
-          id="hero-title"
-          className="mt-5 text-balance text-[clamp(2.9rem,6.6vw,6.25rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg"
-        >
-          I build things that move ideas forward.
+        <h1 id="hero-title" className="text-headline heading-3 mt-4 max-w-[680px] pb-2 sm:heading-2 lg:heading-1">
+          <span className="block">I build things </span>
+          <span className="block text-balance">that move ideas forward.</span>
         </h1>
 
-        <p className="mt-6 max-w-[34rem] text-pretty text-lg leading-relaxed text-muted md:mt-8 md:text-xl">
-          I build technology companies that solve real problems: software, AI, cybersecurity, clean energy and
-          cross-border commerce. <span className="text-fg">Rooted in Africa, built for the world.</span>
+        <p className="title-2 mt-4 max-w-[600px] text-muted">
+          I build technology companies that solve real problems in software, AI, cybersecurity, clean energy and trade
+          across borders. <span className="text-fg">Rooted in Africa, built for the world.</span>
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/#work">See what I&apos;ve built</ButtonLink>
-          <ButtonLink href="/#contact" variant="secondary">
-            Get in touch
-          </ButtonLink>
-        </div>
+        <ButtonLink href="/#contact" className="mt-6">
+          {cta}
+        </ButtonLink>
 
-        <p className="mt-8 max-w-[34rem] text-pretty leading-relaxed text-muted">
+        {/* Proof: the real companies and the book */}
+        <p className="body-3 mt-8 max-w-[600px] text-muted">
           Building{" "}
           {companies.map((p, i) => (
             <span key={p.slug}>
@@ -59,12 +53,7 @@ export function Hero() {
         </p>
       </div>
 
-      <Portrait
-        src={site.portrait}
-        alt={site.portraitAlt}
-        priority
-        className="md:col-span-5"
-      />
+      <Portrait src={site.portrait} alt={site.portraitAlt} priority className="md:col-span-5" />
     </section>
   );
 }

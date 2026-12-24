@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { site } from "@/content/site";
 import { buttonClasses } from "@/components/ui/Button";
 
@@ -26,11 +26,11 @@ export function CopyEmail() {
   return (
     <button type="button" onClick={copy} className={buttonClasses("secondary")}>
       {state === "copied" ? (
-        <Check size={15} strokeWidth={1.75} className="text-accent" aria-hidden />
+        <CheckIcon size={20} className="text-accent" aria-hidden />
       ) : (
-        <Copy size={15} strokeWidth={1.75} aria-hidden />
+        <CopyIcon size={20} aria-hidden />
       )}
-      <span>{state === "copied" ? "Email copied" : state === "failed" ? "Couldn’t copy, use Email me" : "Copy email"}</span>
+      <span>{state === "copied" ? "Email copied" : state === "failed" ? "Copy failed. My address is on this page" : "Copy email"}</span>
       <span className="sr-only" role="status" aria-live="polite">
         {state === "copied" ? "Email address copied to clipboard" : ""}
       </span>

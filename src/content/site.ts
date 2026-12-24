@@ -6,9 +6,9 @@ export const site = {
   name: "Godwin Ubani",
   fullName: "Godwin Ubani Onyemuwa",
   roles: ["Technopreneur", "Software Engineer", "Business Leader"],
-  title: "Godwin Ubani — Technopreneur & Software Engineer",
+  title: "Godwin Ubani, technopreneur and software engineer",
   description:
-    "Godwin Ubani is a technopreneur and software engineer building technology companies across software, AI, cybersecurity, clean energy and cross-border commerce.",
+    "Godwin Ubani is a technopreneur and software engineer building technology companies across software, AI, cybersecurity, clean energy and trade across borders.",
   url: "https://godwinubani.me",
   email: "iamgodwinubani@gmail.com",
   location: "Shenzhen, China",
@@ -24,6 +24,9 @@ export const site = {
   portraitAbout: "/images/portrait-about.jpg",
   portraitAboutAlt: "Godwin Ubani testing hardware at a technology store",
 } as const;
+
+/** The one main button, worded the same everywhere. */
+export const cta = "Tell me what you're building";
 
 /**
  * Social profiles. Add one line per profile; it appears in the contact

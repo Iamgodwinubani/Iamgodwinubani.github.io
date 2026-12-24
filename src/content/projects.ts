@@ -4,7 +4,7 @@
  * Images live in /public/images/projects.
  */
 
-export type ProjectKind = "Founder" | "Co-founder" | "CTO" | "Collaboration";
+export type ProjectKind = "Founder" | "Cofounder" | "CTO" | "Collaboration";
 
 export type Project = {
   slug: string;
@@ -28,7 +28,7 @@ export type Project = {
 /** How each kind of project is described on its own page. */
 export const kindLabel: Record<ProjectKind, string> = {
   Founder: "I founded this",
-  "Co-founder": "I co-founded this",
+  Cofounder: "I cofounded this",
   CTO: "I’m the CTO",
   Collaboration: "A company I worked with",
 };
@@ -42,9 +42,9 @@ export const projects: Project[] = [
   {
     slug: "chicktrybe",
     name: "ChickTrybe",
-    kind: "Co-founder",
+    kind: "Cofounder",
     category: "Poultry Farming Platform",
-    summary: "Buy day-old chicks and own them while a farm in Abia State raises them for you. Follow their growth online.",
+    summary: "Buy newly hatched chicks and own them while a farm in Abia State raises them for you. Follow their growth online.",
     overview: [
       "Plenty of people would love to own poultry, but they don't have the land, the time or the farming experience. With ChickTrybe, you buy the chicks and our farm in Umuahia raises them for 56 days.",
       "You can follow your birds the whole way: their weight, health checks and vaccinations are all on your own flock page. When they're grown, you decide what happens to them.",
@@ -166,7 +166,7 @@ export const projects: Project[] = [
         body: "Clear Naira pricing, language options and a layout procurement teams can move through fast.",
       },
     ],
-    tags: ["E-commerce", "Healthcare", "Catalogue", "Order Tracking"],
+    tags: ["Online store", "Healthcare", "Catalogue", "Order Tracking"],
     color: "#2563d9",
     screenshot: { src: "/images/projects/de-jeo.webp", ...SHOT },
     link: "https://www.dejeosupplies.com/",
@@ -212,7 +212,7 @@ export const projects: Project[] = [
     summary: "A gateway between Tanzania and China, for products, shipping and scholarships.",
     overview: [
       "Flamix China connects Tanzanian entrepreneurs and students with China: sourcing products from manufacturers, shipping them home reliably, and guiding students towards scholarships.",
-      "Three services, one website. It brings them together with a product catalogue, a clear explanation of how the process works, quote requests over WhatsApp, and language and dark-mode options.",
+      "Three services, one website. It brings them together with a product catalogue, a clear explanation of how the process works, quote requests over WhatsApp, and language and a dark mode.",
     ],
     focus: [
       {
@@ -232,7 +232,7 @@ export const projects: Project[] = [
         body: "Quotes over WhatsApp, consultations and more than one language.",
       },
     ],
-    tags: ["Sourcing", "Logistics", "Education", "Tanzania–China"],
+    tags: ["Sourcing", "Logistics", "Education", "Tanzania and China"],
     color: "#b84a08",
     screenshot: { src: "/images/projects/flamix-china.webp", ...SHOT },
     link: "https://flamixchina.com/",

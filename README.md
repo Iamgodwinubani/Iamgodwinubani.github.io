@@ -2,7 +2,7 @@
 
 Personal website of Godwin Ubani: technopreneur and software engineer.
 
-Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4 and Lucide icons.
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4 and Phosphor icons.
 
 ## Run it
 
@@ -21,6 +21,7 @@ All text lives in three files. Edit the words between the quotes and save.
 | Name, email, location, photos, social links | `src/content/site.ts` |
 | The projects (descriptions, focus areas, tags, website links) | `src/content/projects.ts` |
 | The book (description, chapters, page count) | `src/content/book.ts` |
+| Questions and answers | `src/content/faq.ts` |
 | About text and "What I bring to a company" | `src/content/profile.ts` |
 
 ### Photos

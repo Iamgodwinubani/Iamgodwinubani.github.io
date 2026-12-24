@@ -7,7 +7,6 @@ import { navLinks, site } from "@/content/site";
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [observed, setActive] = useState<string>("top");
   const isHome = pathname === "/";
@@ -35,7 +34,7 @@ export function Navbar() {
   const scrollToId = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 80;
+    const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 8;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   };
@@ -43,14 +42,6 @@ export function Navbar() {
   useEffect(() => {
     scrollToIdRef.current = scrollToId;
   });
-
-  // Hairline under the bar once the page scrolls
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Track which section is in view (home page only)
   useEffect(() => {
@@ -98,82 +89,81 @@ export function Navbar() {
     <>
       <a
         href="#main"
-        className="fixed left-4 top-3 z-[70] -translate-y-20 rounded-full bg-fg px-4 py-2 text-bg transition-transform focus:translate-y-0"
+        className="fixed left-4 top-3 z-[70] -translate-y-20 title-4 rounded-lg bg-fg px-4 py-2 text-bg transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 border-b bg-bg ${scrolled || open ? "border-line" : "border-transparent"}`}
-      >
-        <nav aria-label="Primary" className="container-page flex h-[var(--nav-h)] items-center justify-between">
+      {/* Compact bar that floats off the top edge. Outer radius 16, gap 8, so links inside use radius 8. */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3">
+        <nav
+          aria-label="Primary"
+          className="pointer-events-auto flex w-full items-center justify-between gap-6 rounded-2xl border border-line bg-bg/85 p-2 backdrop-blur-xl md:w-auto"
+        >
           <Link
             href="/#top"
             onClick={(e) => goTo(e, "top")}
-            className="group flex items-center gap-2.5 text-lg font-semibold tracking-[-0.02em] text-fg"
+            className="title-3 flex items-center gap-2 rounded-lg px-2 py-2 text-fg"
             aria-label={`${site.name}, home`}
           >
-            <span className="inline-block h-2.5 w-2.5 bg-accent transition-transform duration-500 ease-expo group-hover:rotate-45" aria-hidden />
+            <span className="h-2 w-2 bg-accent" aria-hidden />
             {site.name}
           </Link>
 
-          <div className="hidden items-center gap-10 md:flex">
-            <ul className="flex items-center gap-1">
-              {navLinks.map((link) => {
-                const isActive = active === link.id;
-                return (
-                  <li key={link.id}>
-                    <Link
-                      href={link.href}
-                      onClick={(e) => goTo(e, link.id)}
-                      aria-current={isActive ? "location" : undefined}
-                      className={`rounded-full px-3.5 py-2.5 text-[15px] transition-colors duration-300 ${
-                        isActive ? "bg-bg-2 text-fg" : "text-muted hover:text-fg"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <ul className="hidden items-center gap-1 md:flex">
+            {navLinks.map((link) => {
+              const isActive = active === link.id;
+              return (
+                <li key={link.id}>
+                  <Link
+                    href={link.href}
+                    onClick={(e) => goTo(e, link.id)}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`title-4 block rounded-lg px-3 py-2 transition-colors ${
+                      isActive ? "bg-bg-2 text-fg" : "text-muted hover:bg-bg-2 hover:text-fg"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
           <button
             type="button"
-            className="relative -mr-2 flex h-11 w-11 items-center justify-center md:hidden"
+            className="relative flex h-10 w-10 items-center justify-center rounded-lg transition-transform active:scale-[0.98] md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            <span
-              className={`absolute h-0.5 w-6 bg-fg transition-transform duration-500 ease-expo ${open ? "rotate-45" : "-translate-y-[4px]"}`}
-            />
-            <span
-              className={`absolute h-0.5 w-6 bg-fg transition-transform duration-500 ease-expo ${open ? "-rotate-45" : "translate-y-[4px]"}`}
-            />
+            <span className={`absolute h-0.5 w-6 bg-fg transition-transform duration-500 ${open ? "rotate-45" : "-translate-y-1"}`} />
+            <span className={`absolute h-0.5 w-6 bg-fg transition-transform duration-500 ${open ? "-rotate-45" : "translate-y-1"}`} />
           </button>
         </nav>
       </header>
 
       {open ? (
-        <div id="mobile-menu" className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-bg pt-[var(--nav-h)] md:hidden">
-          <ul className="container-page pt-6">
-            {navLinks.map((link) => (
-              <li key={link.id} className="border-b border-line">
+        <div id="mobile-menu" className="fixed inset-0 z-40 overflow-y-auto bg-bg/95 pt-24 backdrop-blur-2xl md:hidden">
+          <ul className="container-page space-y-2">
+            {navLinks.map((link, i) => (
+              <li key={link.id} className="menu-item" style={{ animationDelay: `${i * 60}ms` }}>
                 <Link
                   href={link.href}
                   onClick={(e) => goTo(e, link.id)}
-                  className="block py-4 text-3xl font-semibold tracking-[-0.03em] text-fg active:text-accent"
+                  aria-current={active === link.id ? "location" : undefined}
+                  className={`heading-4 block py-2 active:text-accent ${active === link.id ? "text-accent" : "text-fg"}`}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
+            <li className="menu-item pt-6" style={{ animationDelay: "300ms" }}>
+              <a href={`mailto:${site.email}`} className="title-2 text-muted">
+                {site.email}
+              </a>
+            </li>
           </ul>
-          <a href={`mailto:${site.email}`} className="container-page py-8 text-lg text-muted">
-            {site.email}
-          </a>
         </div>
       ) : null}
     </>

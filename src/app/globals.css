@@ -15,8 +15,8 @@
   --line: #dce3d7;
   --line-strong: #b4bfae;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --nav-h: 72px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 80px;
 }
 
 @theme inline {
@@ -33,6 +33,8 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
   --ease-expo: var(--ease-out-expo);
+  --default-transition-timing-function: var(--ease-out-expo);
+  --default-transition-duration: 300ms;
 }
 
 /* ------------------------------------------------------------------
@@ -62,7 +64,7 @@ body {
 section[id],
 main[id],
 [data-anchor] {
-  scroll-margin-top: calc(var(--nav-h) + 8px);
+  scroll-margin-top: 8px;
 }
 
 :focus-visible {
@@ -91,7 +93,7 @@ main[id],
   width: 100%;
   max-width: 1360px;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: 24px;
   @media (width >= 640px) {
     padding-inline: 32px;
   }
@@ -100,12 +102,104 @@ main[id],
   }
 }
 
-@utility text-balance {
+/* Text styles. Every piece of text uses one of these; never set a loose size or weight. */
+@utility heading-1 {
+  font-size: 3.75rem;
+  line-height: 3.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
-
-@utility text-pretty {
+@utility heading-2 {
+  font-size: 3rem;
+  line-height: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility heading-3 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility heading-4 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility title-1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
   text-wrap: pretty;
+}
+@utility title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+@utility title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+@utility title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+@utility body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+@utility body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+@utility button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+@utility button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+@utility caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+@utility caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
 }
 
 /* Hide the scrollbar on swipeable rows (still scrollable by touch, trackpad and keys) */
@@ -113,5 +207,44 @@ main[id],
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Hero headline: black to grey, left to right. The only gradient on the site. */
+@utility text-headline {
+  background: linear-gradient(to right, #000000, #666666);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll reveal. Classes are added by Reveal.tsx, so content shows even without JavaScript. */
+.reveal-wait {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.reveal-in {
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 700ms var(--ease-out-expo);
+}
+
+/* Links in the phone menu arrive one after another */
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.menu-item {
+  animation: menu-item 500ms var(--ease-out-expo) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-wait {
+    transform: none;
+  }
+  .menu-item {
+    animation: none;
   }
 }

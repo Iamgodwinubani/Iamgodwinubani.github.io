@@ -23,7 +23,7 @@ export function ProjectVisual({ project, className = "", priority }: ProjectVisu
           className="block h-full w-full object-cover object-top"
         />
       ) : (
-        <p className="flex h-full min-h-48 items-center justify-center text-2xl font-semibold" style={{ color: project.color }}>
+        <p className="flex h-full min-h-48 items-center justify-center heading-5" style={{ color: project.color }}>
           {project.name}
         </p>
       )}
