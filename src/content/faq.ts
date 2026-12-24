@@ -10,7 +10,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Do you work with other companies?",
-    a: "Yes, when the fit is right. De Jeo, ENZ International and Flamix China are companies I've worked with.",
+    a: "Yes, when the fit is right. Gwarmaya, De Jeo, ENZ International and Flamix China are companies I've worked with.",
   },
   {
     q: "Are you looking for a job?",

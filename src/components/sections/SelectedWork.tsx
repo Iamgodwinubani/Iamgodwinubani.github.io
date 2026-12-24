@@ -6,6 +6,9 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
 
 export function SelectedWork() {
+  // With an odd number of projects, the first one takes a full row so the grid has no gap.
+  const featureFirst = projects.length % 2 === 1;
+
   return (
     <section id="work" aria-labelledby="work-title" className="container-page pt-20 md:pt-24">
       <Reveal>
@@ -23,15 +26,20 @@ export function SelectedWork() {
           aria-label="Projects"
           className="no-scrollbar -mx-6 mt-4 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 py-1 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:snap-none md:grid-cols-2 md:gap-x-8 md:gap-y-16 md:overflow-visible md:p-0"
         >
-          {projects.map((project) => (
+          {projects.map((project, i) => (
             <li
               key={project.slug}
-              className="group/card relative flex w-[84%] shrink-0 snap-start flex-col sm:w-[62%] md:w-auto"
+              className={`group/card relative flex w-[84%] shrink-0 snap-start flex-col sm:w-[62%] md:w-auto ${
+                featureFirst && i === 0 ? "md:col-span-2 md:flex-row md:items-center md:gap-8" : ""
+              }`}
             >
               <ProjectVisual
                 project={project}
-                className="aspect-[16/9] rounded-xl transition-colors group-hover/card:border-line-strong"
+                className={`aspect-[16/9] shrink-0 rounded-xl transition-colors group-hover/card:border-line-strong ${
+                  featureFirst && i === 0 ? "md:w-3/5" : ""
+                }`}
               />
+              <div className="flex flex-1 flex-col">
               <p className="caption-1 mt-4 flex flex-wrap gap-x-3">
                 <span className="text-fg">{project.kind}</span>
                 <span style={{ color: project.color }}>{project.category}</span>
@@ -59,6 +67,7 @@ export function SelectedWork() {
                     <ArrowUpRightIcon size={16} aria-hidden />
                   </a>
                 ) : null}
+              </div>
               </div>
             </li>
           ))}

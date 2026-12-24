@@ -69,7 +69,7 @@ export const projects: Project[] = [
     ],
     tags: ["Agriculture", "Poultry", "Nigeria", "Web platform"],
     color: "#2f6b2f",
-    screenshot: { src: "/images/projects/chicktrybe.webp", width: 1600, height: 896 },
+    screenshot: { src: "/images/projects/chicktrybe.webp", width: 1600, height: 900 },
     link: "https://chicktrybe.com/",
   },
   {
@@ -137,6 +137,39 @@ export const projects: Project[] = [
     color: "#7c3aed",
     screenshot: { src: "/images/projects/saphy-creative.webp", ...SHOT },
     link: "https://saphycreative.com/",
+  },
+  {
+    slug: "gwarmaya",
+    name: "Gwarmaya",
+    kind: "Collaboration",
+    category: "Commodity Sourcing & Freight",
+    summary: "Commodities, machinery and hardware for businesses, with freight and customs arranged through one contact.",
+    overview: [
+      "Buying across borders usually means a different company for each job: finding the supplier, checking them, booking freight, clearing customs and storing what arrives. Gwarmaya, trading since 2012, puts all of it with one person, its founder.",
+      "The website makes that simple to see. The goods are stacked like shipping containers, each one opens a quote request, and the finished request goes straight to WhatsApp.",
+    ],
+    focus: [
+      {
+        title: "Goods on show",
+        body: "Sesame, ginger, machinery, base oils and more, each with its own quote button.",
+      },
+      {
+        title: "Quotes over WhatsApp",
+        body: "The form writes out the request, so buyers only have to press send.",
+      },
+      {
+        title: "Freight and customs",
+        body: "Shipping, customs and warehousing are arranged together.",
+      },
+      {
+        title: "A direct line",
+        body: "Buyers agree terms with the founder, with no sales desk in between.",
+      },
+    ],
+    tags: ["Commodities", "Freight", "Trade", "Africa"],
+    color: "#0f6647",
+    screenshot: { src: "/images/projects/gwarmaya.webp", width: 1600, height: 864 },
+    link: "https://gwarmaya.com/",
   },
   {
     slug: "de-jeo",
@@ -212,7 +245,7 @@ export const projects: Project[] = [
     summary: "A gateway between Tanzania and China, for products, shipping and scholarships.",
     overview: [
       "Flamix China connects Tanzanian entrepreneurs and students with China: sourcing products from manufacturers, shipping them home reliably, and guiding students towards scholarships.",
-      "Three services, one website. It brings them together with a product catalogue, a clear explanation of how the process works, quote requests over WhatsApp, and language and a dark mode.",
+      "Three services, one website. It brings them together with a product catalogue, a clear explanation of how the process works, quote requests over WhatsApp, a choice of languages and a dark mode.",
     ],
     focus: [
       {
@@ -234,7 +267,7 @@ export const projects: Project[] = [
     ],
     tags: ["Sourcing", "Logistics", "Education", "Tanzania and China"],
     color: "#b84a08",
-    screenshot: { src: "/images/projects/flamix-china.webp", ...SHOT },
+    screenshot: { src: "/images/projects/flamix-china.webp", width: 1600, height: 900 },
     link: "https://flamixchina.com/",
   },
 ];
