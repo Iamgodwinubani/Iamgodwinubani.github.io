@@ -6,7 +6,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Which companies are you building?",
-    a: "Three right now. I cofounded ChickTrybe, a poultry farming platform. I founded Vetted, which helps people check who they are paying online. I'm also the CTO of Saphy Creative, a brand and creative studio.",
+    a: "Two right now. I cofounded ChickTrybe, a poultry farming platform. I founded Vetted, which helps people check who they are paying online.",
   },
   {
     q: "Do you work with other companies?",

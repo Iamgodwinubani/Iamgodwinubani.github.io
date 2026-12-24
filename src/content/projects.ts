@@ -1,10 +1,10 @@
 /**
  * Selected work.
- * `kind` marks a company Godwin founded or leads as CTO, versus a company he worked with.
+ * `kind` marks a company Godwin founded, versus a company he worked with.
  * Images live in /public/images/projects.
  */
 
-export type ProjectKind = "Founder" | "Cofounder" | "CTO" | "Collaboration";
+export type ProjectKind = "Founder" | "Cofounder" | "Collaboration";
 
 export type Project = {
   slug: string;
@@ -29,11 +29,10 @@ export type Project = {
 export const kindLabel: Record<ProjectKind, string> = {
   Founder: "I founded this",
   Cofounder: "I cofounded this",
-  CTO: "I’m the CTO",
   Collaboration: "A company I worked with",
 };
 
-/** A company Godwin founded or leads (not a collaboration). */
+/** A company Godwin founded or cofounded (not a collaboration). */
 export const isOwnCompany = (p: Project) => p.kind !== "Collaboration";
 
 const SHOT = { width: 1248, height: 815 };
@@ -106,39 +105,6 @@ export const projects: Project[] = [
     link: "https://vetted.page/",
   },
   {
-    slug: "saphy-creative",
-    name: "Saphy Creative",
-    kind: "CTO",
-    category: "Brand & Creative Studio",
-    summary: "The bridge between who you are and how the world sees you. Brand strategy and creative work for founders.",
-    overview: [
-      "Most founders are better than their brand makes them look. Saphy Creative exists to close that gap, with strategy, storytelling and creative execution that make people stop and pay attention. As CTO, I lead the technology behind it.",
-      "The website works the way the studio does: clear about what we do, real work to show for it, packages that are easy to understand, and one obvious next step, a free call.",
-    ],
-    focus: [
-      {
-        title: "Brand strategy",
-        body: "Working out what a founder stands for before anything gets designed.",
-      },
-      {
-        title: "Storytelling and content",
-        body: "Turning that position into words and content people actually remember.",
-      },
-      {
-        title: "Identity and design",
-        body: "Logos, visual systems and websites that look like they mean it.",
-      },
-      {
-        title: "Clear packages",
-        body: "Founders can see what they get and start with a free call.",
-      },
-    ],
-    tags: ["Branding", "Strategy", "Content", "Creative Studio"],
-    color: "#7c3aed",
-    screenshot: { src: "/images/projects/saphy-creative.webp", ...SHOT },
-    link: "https://saphycreative.com/",
-  },
-  {
     slug: "gwarmaya",
     name: "Gwarmaya",
     kind: "Collaboration",
@@ -209,10 +175,10 @@ export const projects: Project[] = [
     name: "ENZ International",
     kind: "Collaboration",
     category: "China Sourcing & Inspection",
-    summary: "Buying machinery from China, with clarity. Every order inspected before it ships.",
+    summary: "Goods from China, checked before they ship. ENZ finds the factory and handles freight to your port.",
     overview: [
-      "Buying machinery from China is risky when you can't see the factory. ENZ International takes that risk away: they find the right supplier, inspect quality before shipment, and give each client one accountable person from first brief to final delivery.",
-      "The website had to earn that trust from a distance. It shows equipment across machines and production lines, real supplier visits, and a direct way to book a call.",
+      "Buying machinery from China is risky when you can't see the factory. ENZ International takes that risk away: they find the factory, check the goods before they ship, handle freight to the port, and give each client one accountable person from first brief to final delivery.",
+      "The website had to earn that trust from a distance. It says what they do in one line, shows the equipment by industry, and makes it easy to get a quote or ask on WhatsApp.",
     ],
     focus: [
       {
@@ -234,7 +200,7 @@ export const projects: Project[] = [
     ],
     tags: ["Sourcing", "Manufacturing", "Inspection", "B2B"],
     color: "#8f6400",
-    screenshot: { src: "/images/projects/enz-international.webp", ...SHOT },
+    screenshot: { src: "/images/projects/enz-international.webp", width: 1600, height: 900 },
     link: "https://www.enzinternational.co/",
   },
   {
