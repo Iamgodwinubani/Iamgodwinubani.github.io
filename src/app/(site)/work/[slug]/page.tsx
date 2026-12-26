@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { getAdjacentProjects, getProject, kindLabel, projects } from "@/content/projects";
-import { cta, site } from "@/content/site";
+import { site } from "@/content/site";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
-import { ButtonLink, buttonClasses } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { projectSchema } from "@/lib/structured-data";
 
@@ -84,45 +84,14 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               <dt className="caption-1 text-subtle">My part</dt>
               <dd className="body-3 mt-1 text-fg">{kindLabel[project.kind]}</dd>
             </div>
-            <div>
-              <dt className="caption-1 text-subtle">Areas</dt>
-              <dd className="body-3 mt-1 text-fg">{project.tags.join(", ")}</dd>
-            </div>
           </dl>
 
           <section aria-labelledby="story-title" className="md:col-span-7 md:col-start-6">
             <h2 id="story-title" className="heading-5 text-fg md:heading-4">
               The story
             </h2>
-            <div className="mt-4 space-y-4 title-2 text-muted">
-              {project.overview.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
+            <p className="title-2 mt-4 text-muted">{project.overview[0]}</p>
           </section>
-        </div>
-
-        <section aria-labelledby="focus-title" className="mt-16 md:mt-24">
-          <h2 id="focus-title" className="heading-5 text-fg md:heading-4">
-            What it does
-          </h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            {project.focus.map((item) => (
-              <li key={item.title} className="rounded-2xl border border-line p-6">
-                <h3 className="heading-6 text-fg">{item.title}</h3>
-                <p className="body-3 mt-2 max-w-md text-muted">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl bg-bg-2 p-6 md:mt-20 md:flex-row md:items-center md:p-8">
-          <p className="heading-5 text-fg md:heading-4">
-            Think we&apos;d be a good fit?
-          </p>
-          <ButtonLink href="/#contact" className="shrink-0">
-            {cta}
-          </ButtonLink>
         </div>
 
         <nav aria-label="More projects" className="my-12 grid grid-cols-2 gap-6 md:my-20">

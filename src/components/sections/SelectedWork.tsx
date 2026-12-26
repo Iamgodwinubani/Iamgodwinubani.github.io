@@ -1,78 +1,62 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { projects } from "@/content/projects";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ProjectVisual } from "@/components/projects/ProjectVisual";
 
+/**
+ * One poster per project, in the project's own colour. Each sticks to the top while the next slides over it.
+ * On phones and upright tablets a poster is shorter than the screen, so the next one always peeks in.
+ * Very short screens (phones held sideways) scroll normally, because a poster would not fit.
+ */
 export function SelectedWork() {
-  // With an odd number of projects, the first one takes a full row so the grid has no gap.
-  const featureFirst = projects.length % 2 === 1;
-
   return (
-    <section id="work" aria-labelledby="work-title" className="container-page pt-20 md:pt-24">
-      <Reveal>
-        <SectionHeader
-          id="work-title"
-          title="Things I've built"
-          intro="Companies I'm building, and a few I've worked with because the fit was right."
-        />
-        <p className="caption-2 mt-6 text-subtle md:hidden">Swipe to see all {projects.length} projects</p>
-      </Reveal>
-
-      <Reveal>
-        {/* Phones: a sideways swipe row with the next card peeking in. Larger screens: two columns. */}
-        <ul
-          aria-label="Projects"
-          className="no-scrollbar -mx-6 mt-4 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 py-1 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:snap-none md:grid-cols-2 md:gap-x-8 md:gap-y-16 md:overflow-visible md:p-0"
-        >
-          {projects.map((project, i) => (
-            <li
-              key={project.slug}
-              className={`group/card relative flex w-[84%] shrink-0 snap-start flex-col sm:w-[62%] md:w-auto ${
-                featureFirst && i === 0 ? "md:col-span-2 md:flex-row md:items-center md:gap-8" : ""
-              }`}
-            >
-              <ProjectVisual
-                project={project}
-                className={`aspect-[16/9] shrink-0 rounded-xl transition-colors group-hover/card:border-line-strong ${
-                  featureFirst && i === 0 ? "md:w-3/5" : ""
-                }`}
-              />
-              <div className="flex flex-1 flex-col">
-              <p className="caption-1 mt-4 flex flex-wrap gap-x-3">
-                <span className="text-fg">{project.kind}</span>
-                <span style={{ color: project.color }}>{project.category}</span>
+    <section id="work" aria-labelledby="work-title" className="bg-[#f6f6f6]">
+      <h2 id="work-title" className="sr-only">
+        Work
+      </h2>
+      <ul>
+        {projects.map((project) => (
+          <li
+            key={project.slug}
+            className="group/card relative top-0 flex h-[64svh] min-h-[480px] flex-col overflow-hidden rounded-t-3xl px-6 pt-24 text-white md:px-12 md:landscape:h-svh [@media(min-height:560px)]:sticky"
+            style={{ backgroundColor: project.color }}
+          >
+            <h3 className="text-[13vw] font-semibold leading-[0.95] tracking-[-0.055em] md:landscape:text-[min(8vw,16svh)]">
+              {/* Stretched link: the whole poster opens the project page */}
+              <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 after:z-[1] after:content-['']">
+                {project.name}
+              </Link>
+            </h3>
+            <div className="title-3 mb-8 mt-3 flex items-start justify-between gap-6 md:title-2 md:mb-12 md:mt-4">
+              <p className="flex flex-wrap gap-x-6">
+                <span>{project.kind}</span>
+                <span>{project.category}</span>
               </p>
-              <h3 className="heading-5 mt-1 text-fg md:heading-4">
-                {/* Stretched link: the whole card opens the project page */}
-                <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
-                  {project.name}
-                </Link>
-              </h3>
-              <p className="body-3 mt-2 max-w-lg text-muted">{project.summary}</p>
-              <div className="title-3 mt-auto flex flex-wrap items-center gap-x-6 pt-2">
-                <span className="py-2 text-accent underline-offset-4 group-hover/card:underline" aria-hidden>
-                  See the story
-                </span>
-                {project.link ? (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit site: ${project.name}`}
-                    className="relative z-10 inline-flex items-center gap-1 py-2 text-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
-                  >
-                    Visit site
-                    <ArrowUpRightIcon size={16} aria-hidden />
-                  </a>
-                ) : null}
-              </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+              {project.link ? (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit site: ${project.name}`}
+                  className="relative z-10 -my-2 inline-flex shrink-0 items-center gap-1 py-2 underline-offset-4 hover:underline"
+                >
+                  Visit
+                  <ArrowUpRightIcon size={20} aria-hidden />
+                </a>
+              ) : null}
+            </div>
+            {project.screenshot ? (
+              <Image
+                src={project.screenshot.src}
+                width={project.screenshot.width}
+                height={project.screenshot.height}
+                alt={`${project.name} website`}
+                className="mt-auto h-auto w-[125%] max-w-none shrink-0 rounded-tl-xl transition-transform duration-500 md:landscape:mx-auto md:landscape:w-[78%] md:landscape:rounded-t-2xl md:group-hover/card:-translate-y-2"
+              />
+            ) : null}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

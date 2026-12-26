@@ -64,7 +64,7 @@ body {
 section[id],
 main[id],
 [data-anchor] {
-  scroll-margin-top: 8px;
+  scroll-margin-top: 0;
 }
 
 :focus-visible {
@@ -200,22 +200,6 @@ main[id],
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 400;
-}
-
-/* Hide the scrollbar on swipeable rows (still scrollable by touch, trackpad and keys) */
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Hero headline: black to grey, left to right. The only gradient on the site. */
-@utility text-headline {
-  background: linear-gradient(to right, #000000, #666666);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 /* Scroll reveal. Classes are added by Reveal.tsx, so content shows even without JavaScript. */

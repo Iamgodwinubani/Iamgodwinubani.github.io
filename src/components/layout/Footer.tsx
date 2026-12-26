@@ -3,7 +3,7 @@ import { navLinks, site } from "@/content/site";
 import { BackToTop } from "./BackToTop";
 
 const links = [
-  ...navLinks.slice(1).map(({ label, href }) => ({ label, href })),
+  ...navLinks.map(({ label, href }) => ({ label, href })),
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
 ];

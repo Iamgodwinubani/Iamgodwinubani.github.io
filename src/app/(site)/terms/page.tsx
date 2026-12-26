@@ -12,25 +12,13 @@ export default function TermsPage() {
   return (
     <TextPage
       title="Terms"
-      updated="25 December 2026"
+      updated="26 December 2026"
       sections={[
-        {
-          title: "This website",
-          body: "This is my personal website. You are welcome to read it and share links to it. The words, photos and design are mine unless stated otherwise.",
-        },
-        {
-          title: "Shield Up",
-          body: "You can read or download the book here for your own use. Its copyright page still applies. Please ask me before you republish or sell any part of it.",
-        },
-        {
-          title: "Company names and images",
-          body: "Company names, logos and website images belong to their owners. I show them to describe work I've been part of.",
-        },
-        {
-          title: "Advice",
-          body: "The website and the book share general information. They are not legal, financial or investment advice.",
-        },
-        { title: "Questions", body: `Email me at ${site.email}.` },
+        { title: "This website", body: "The words, photos and design are mine. Feel free to share the link." },
+        { title: "Shield Up", body: "Download it for your own use. Please ask me before you republish or sell any part of it." },
+        { title: "Other companies", body: "Their names, logos and images belong to them." },
+        { title: "Advice", body: "Nothing here is legal, financial or investment advice." },
+        { title: "Questions", body: site.email },
       ]}
     />
   );

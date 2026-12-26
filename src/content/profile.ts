@@ -1,4 +1,4 @@
-/** About and "What I bring to a company" content. Written in Godwin's own voice. */
+/** About content. */
 
 export const about = {
   /** Godwin's own bio, used as written. The first paragraph is shown large. */
@@ -13,26 +13,3 @@ export const about = {
   closing:
     "Lasting businesses are built by solving meaningful problems, earning trust through excellence, and creating value that endures.",
 };
-
-export const expertise = [
-  {
-    icon: "companies",
-    title: "Building companies",
-    body: "I start companies, not just projects. I think about who pays, why they pay, and what brings them back.",
-  },
-  {
-    icon: "engineering",
-    title: "Engineering",
-    body: "Web apps and platforms that hold up when real people start using them.",
-  },
-  {
-    icon: "product",
-    title: "Product",
-    body: "Taking an idea from a sketch to something people use, and deciding what to leave out.",
-  },
-  {
-    icon: "design",
-    title: "Design and brand",
-    body: "How it looks decides whether people trust it. I design interfaces and brands that earn that trust.",
-  },
-] as const;

@@ -11,6 +11,8 @@ export function Navbar() {
   const [observed, setActive] = useState<string>("top");
   const isHome = pathname === "/";
   const active = isHome ? observed : pathname.startsWith("/work") ? "work" : "";
+  // The opening screen already shows the name in full, so the bar leaves it out there.
+  const showName = active !== "top" || open;
   const pendingScroll = useRef<string | null>(null);
   const scrollToIdRef = useRef<(id: string) => void>(() => {});
 
@@ -34,7 +36,7 @@ export function Navbar() {
   const scrollToId = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - 8;
+    const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   };
@@ -46,7 +48,7 @@ export function Navbar() {
   // Track which section is in view (home page only)
   useEffect(() => {
     if (!isHome) return;
-    const ids = navLinks.map((l) => l.id);
+    const ids = ["top", ...navLinks.map((l) => l.id)];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const observer = new IntersectionObserver(
       (entries) => {
@@ -97,19 +99,24 @@ export function Navbar() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3">
         <nav
           aria-label="Primary"
-          className="pointer-events-auto flex w-full items-center justify-between gap-6 rounded-2xl border border-line bg-bg/85 p-2 backdrop-blur-xl md:w-auto"
+          className={`flex w-full items-center justify-between rounded-2xl p-2 transition-colors ${
+            showName ? "pointer-events-auto bg-bg/85 backdrop-blur-xl" : ""
+          }`}
         >
           <Link
             href="/#top"
             onClick={(e) => goTo(e, "top")}
-            className="title-3 flex items-center gap-2 rounded-lg px-2 py-2 text-fg"
+            className={`title-3 rounded-lg px-2 py-2 text-fg transition-opacity ${
+              showName ? "" : "pointer-events-none opacity-0"
+            }`}
+            tabIndex={showName ? undefined : -1}
+            aria-hidden={!showName}
             aria-label={`${site.name}, home`}
           >
-            <span className="h-2 w-2 bg-accent" aria-hidden />
             {site.name}
           </Link>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="pointer-events-auto hidden items-center gap-1 md:flex">
             {navLinks.map((link) => {
               const isActive = active === link.id;
               return (
@@ -119,7 +126,7 @@ export function Navbar() {
                     onClick={(e) => goTo(e, link.id)}
                     aria-current={isActive ? "location" : undefined}
                     className={`title-4 block rounded-lg px-3 py-2 transition-colors ${
-                      isActive ? "bg-bg-2 text-fg" : "text-muted hover:bg-bg-2 hover:text-fg"
+                      isActive ? "text-fg" : "text-muted hover:text-fg"
                     }`}
                   >
                     {link.label}
@@ -131,7 +138,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="relative flex h-10 w-10 items-center justify-center rounded-lg transition-transform active:scale-[0.98] md:hidden"
+            className="pointer-events-auto relative flex h-10 w-10 items-center justify-center rounded-lg transition-transform active:scale-[0.98] md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"

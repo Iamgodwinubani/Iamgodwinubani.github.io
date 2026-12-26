@@ -20,29 +20,27 @@ export const site = {
    */
   portrait: "/images/portrait-godwin.webp",
   portraitAlt: "Portrait of Godwin Ubani",
+  /** Homepage photo. Its plain #f6f6f6 background blends into the page. */
+  portraitHero: { src: "/images/portrait-hero.webp", width: 1488, height: 1456 },
   /** Second photograph, used in the About section. */
   portraitAbout: "/images/portrait-about.jpg",
   portraitAboutAlt: "Godwin Ubani testing hardware at a technology store",
 } as const;
 
-/** The one main button, worded the same everywhere. */
-export const cta = "Tell me what you're building";
-
 /**
- * Social profiles. Add one line per profile; it appears in the contact
- * section and the profile search engines read.
+ * Social profiles. Shown as icons at the top of the homepage and in the
+ * profile search engines read. A new one also needs an icon in Hero.tsx.
  */
-export const socials: { label: string; href: string }[] = [
+export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/godwinubani/" },
   { label: "X", href: "https://x.com/iamgodwinubani" },
   { label: "Instagram", href: "https://www.instagram.com/iamgodwinubani/" },
   { label: "TikTok", href: "https://www.tiktok.com/@iamgodwinubani" },
   { label: "Facebook", href: "https://www.facebook.com/iamgodwinubani" },
   { label: "GitHub", href: "https://github.com/Iamgodwinubani" },
-];
+] as const;
 
 export const navLinks = [
-  { label: "Home", href: "/#top", id: "top" },
   { label: "Work", href: "/#work", id: "work" },
   { label: "Book", href: "/#book", id: "book" },
   { label: "About", href: "/#about", id: "about" },

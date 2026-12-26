@@ -21,7 +21,6 @@ All text lives in three files. Edit the words between the quotes and save.
 | Name, email, location, photos, social links | `src/content/site.ts` |
 | The projects (descriptions, focus areas, tags, website links) | `src/content/projects.ts` |
 | The book (description, chapters, page count) | `src/content/book.ts` |
-| Questions and answers | `src/content/faq.ts` |
 | About text and "What I bring to a company" | `src/content/profile.ts` |
 
 ### Photos
@@ -38,7 +37,7 @@ Each product's image lives in `public/images/projects/` (e.g. `vetted.webp`). To
 
 ### The book
 
-The PDF is `public/books/shield-up-defending-your-digital-world.pdf` and the cover is `public/images/shield-up-cover.webp`. To publish a new edition, replace the PDF with the new file under the same name, then update the page count in `src/content/book.ts`. "Read the book" opens the PDF in the browser and "Download" saves it to the visitor's device.
+The PDF is `public/books/shield-up-defending-your-digital-world.pdf` and the cover is `public/images/shield-up-cover.webp`. To publish a new edition, replace the PDF with the new file under the same name, then update the page count in `src/content/book.ts`. "Download the book" saves it to the visitor's device.
 
 ### Social sharing image
 

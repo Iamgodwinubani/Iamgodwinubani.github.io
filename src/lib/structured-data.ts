@@ -1,5 +1,4 @@
 import { book } from "@/content/book";
-import { faq } from "@/content/faq";
 import { isOwnCompany, projects, type Project } from "@/content/projects";
 import { site, socials } from "@/content/site";
 
@@ -89,18 +88,6 @@ export function bookSchema() {
       contentUrl: abs(book.pdf),
       encodingFormat: "application/pdf",
     },
-  };
-}
-
-export function faqSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
   };
 }
 

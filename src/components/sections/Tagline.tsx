@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // Each sentence starts on its own line.
-const SENTENCES = ["The next generation of great technology companies can come from Africa.", "I am here to build them."];
+const SENTENCES = ["Rooted in Africa.", "Built for the world."];
 
 /** One large statement. Each word goes from muted to full colour as you scroll. */
 export function Tagline() {
@@ -47,8 +47,8 @@ export function Tagline() {
   }, []);
 
   return (
-    <section aria-label="What I believe" className="container-page py-24">
-      <p ref={ref} className="heading-4 max-w-[680px] text-fg sm:heading-3 md:heading-2">
+    <section aria-label="What I believe" className="container-page py-24 md:py-48">
+      <p ref={ref} className="heading-3 text-fg sm:heading-2 md:text-center lg:text-8xl lg:tracking-[-0.05em]">
         {SENTENCES.map((sentence) => (
           <span key={sentence} className="block text-balance">
             {sentence.split(" ").map((word, i) => (
