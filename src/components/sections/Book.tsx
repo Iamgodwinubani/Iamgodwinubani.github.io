@@ -27,6 +27,8 @@ export function Book() {
             width={book.cover.width}
             height={book.cover.height}
             alt={book.coverAlt}
+            loading="eager"
+            fetchPriority="low"
             className="book-3d-front"
           />
         </div>
