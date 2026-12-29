@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "AI",
     "Cybersecurity",
     "Renewable energy",
+    "Sunbell",
     "ChickTrybe",
     "Vetted",
     "Shield Up book",

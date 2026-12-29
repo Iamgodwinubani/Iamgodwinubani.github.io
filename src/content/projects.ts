@@ -4,7 +4,7 @@
  * Images live in /public/images/projects.
  */
 
-export type ProjectKind = "Founder" | "Cofounder" | "Collaboration";
+export type ProjectKind = "Founder & CEO" | "Founder" | "Cofounder" | "Collaboration";
 
 export type Project = {
   slug: string;
@@ -27,6 +27,7 @@ export type Project = {
 
 /** How each kind of project is described on its own page. */
 export const kindLabel: Record<ProjectKind, string> = {
+  "Founder & CEO": "Founder and CEO",
   Founder: "I founded this",
   Cofounder: "I cofounded this",
   Collaboration: "A company I worked with",
@@ -38,6 +39,39 @@ export const isOwnCompany = (p: Project) => p.kind !== "Collaboration";
 const SHOT = { width: 1248, height: 815 };
 
 export const projects: Project[] = [
+  {
+    slug: "sunbell",
+    name: "Sunbell",
+    kind: "Founder & CEO",
+    category: "AI Receptionist",
+    summary: "An AI receptionist that answers every call, day and night, and books appointments while the caller is on the line.",
+    overview: [
+      "When a business misses a call, the caller can simply ring the next one on the list. Sunbell picks up instead. It learns the business from its website, answers questions, books straight into the calendar and hands over to a person when one is needed.",
+      "It gives the same answers on the phone, on the website and in WhatsApp, and every call leaves a transcript, a summary and a list of things to do.",
+    ],
+    focus: [
+      {
+        title: "Answers every call",
+        body: "Day and night, in 27 languages.",
+      },
+      {
+        title: "Books while they talk",
+        body: "Appointments go straight into Google Calendar or Cal.com.",
+      },
+      {
+        title: "Learns from your website",
+        body: "If something is missing, it says so and takes a message.",
+      },
+      {
+        title: "Hands over with context",
+        body: "Your team hears who is calling and why before they accept.",
+      },
+    ],
+    tags: ["Artificial intelligence", "Voice", "Customer service", "Appointments"],
+    color: "#4f46e5",
+    screenshot: { src: "/images/projects/sunbell.webp", width: 1280, height: 864 },
+    link: "https://sunbell.app/",
+  },
   {
     slug: "chicktrybe",
     name: "ChickTrybe",
