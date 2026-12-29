@@ -73,37 +73,37 @@ export const projects: Project[] = [
     link: "https://sunbell.app/",
   },
   {
-    slug: "chicktrybe",
-    name: "ChickTrybe",
-    kind: "Cofounder",
-    category: "Poultry Farming Platform",
-    summary: "Buy newly hatched chicks and own them while a farm in Abia State raises them for you. Follow their growth online.",
+    slug: "de-jeo",
+    name: "De Jeo",
+    kind: "Collaboration",
+    category: "Hospital & Scientific Supply",
+    summary: "An online store for certified hospital and lab equipment, priced in Naira and delivered across Nigeria.",
     overview: [
-      "Plenty of people would love to own poultry, but they don't have the land, the time or the farming experience. With ChickTrybe, you buy the chicks and our farm in Umuahia raises them for 56 days.",
-      "You can follow your birds the whole way: their weight, health checks and vaccinations are all on your own flock page. When they're grown, you decide what happens to them.",
+      "De Jeo supplies certified hospital and laboratory equipment across Nigeria, delivered and installed. Their customers are hospitals and labs that need to buy with confidence, not browse for fun.",
+      "So the website is built for buyers. Facilities can search the catalogue, browse by category, build a cart, request a quote and track an order, all in one place and priced in Naira.",
     ],
     focus: [
       {
-        title: "Start small",
-        body: "You can begin with a single chick. The full cost is shown before you pay.",
+        title: "Searchable catalogue",
+        body: "Ultrasound machines, monitors, centrifuges and more, by search or by category.",
       },
       {
-        title: "Watch them grow",
-        body: "Weekly weights and health records are posted to your flock page.",
+        title: "Quotes and cart",
+        body: "Facilities collect what they need and ask for a quote directly.",
       },
       {
-        title: "Looked after by vets",
-        body: "Every house is inspected weekly, and vaccinations follow a set schedule.",
+        title: "Order tracking",
+        body: "Customers follow an order from purchase to delivery and installation.",
       },
       {
-        title: "You choose at harvest",
-        body: "Sell the birds back, put the money into a new batch, or collect them from the farm.",
+        title: "Made for procurement",
+        body: "Clear Naira pricing, language options and a layout procurement teams can move through fast.",
       },
     ],
-    tags: ["Agriculture", "Poultry", "Nigeria", "Web platform"],
-    color: "#2f6b2f",
-    screenshot: { src: "/images/projects/chicktrybe.webp", width: 1600, height: 900 },
-    link: "https://chicktrybe.com/",
+    tags: ["Online store", "Healthcare", "Catalogue", "Order Tracking"],
+    color: "#2563d9",
+    screenshot: { src: "/images/projects/de-jeo.webp", ...SHOT },
+    link: "https://www.dejeosupplies.com/",
   },
   {
     slug: "vetted",
@@ -139,6 +139,39 @@ export const projects: Project[] = [
     link: "https://vetted.page/",
   },
   {
+    slug: "chicktrybe",
+    name: "ChickTrybe",
+    kind: "Cofounder",
+    category: "Poultry Farming Platform",
+    summary: "Buy newly hatched chicks and own them while a farm in Abia State raises them for you. Follow their growth online.",
+    overview: [
+      "Plenty of people would love to own poultry, but they don't have the land, the time or the farming experience. With ChickTrybe, you buy the chicks and our farm in Umuahia raises them for 56 days.",
+      "You can follow your birds the whole way: their weight, health checks and vaccinations are all on your own flock page. When they're grown, you decide what happens to them.",
+    ],
+    focus: [
+      {
+        title: "Start small",
+        body: "You can begin with a single chick. The full cost is shown before you pay.",
+      },
+      {
+        title: "Watch them grow",
+        body: "Weekly weights and health records are posted to your flock page.",
+      },
+      {
+        title: "Looked after by vets",
+        body: "Every house is inspected weekly, and vaccinations follow a set schedule.",
+      },
+      {
+        title: "You choose at harvest",
+        body: "Sell the birds back, put the money into a new batch, or collect them from the farm.",
+      },
+    ],
+    tags: ["Agriculture", "Poultry", "Nigeria", "Web platform"],
+    color: "#2f6b2f",
+    screenshot: { src: "/images/projects/chicktrybe.webp", width: 1600, height: 900 },
+    link: "https://chicktrybe.com/",
+  },
+  {
     slug: "gwarmaya",
     name: "Gwarmaya",
     kind: "Collaboration",
@@ -170,39 +203,6 @@ export const projects: Project[] = [
     color: "#0f6647",
     screenshot: { src: "/images/projects/gwarmaya.webp", width: 1600, height: 864 },
     link: "https://gwarmaya.com/",
-  },
-  {
-    slug: "de-jeo",
-    name: "De Jeo",
-    kind: "Collaboration",
-    category: "Hospital & Scientific Supply",
-    summary: "An online store for certified hospital and lab equipment, priced in Naira and delivered across Nigeria.",
-    overview: [
-      "De Jeo supplies certified hospital and laboratory equipment across Nigeria, delivered and installed. Their customers are hospitals and labs that need to buy with confidence, not browse for fun.",
-      "So the website is built for buyers. Facilities can search the catalogue, browse by category, build a cart, request a quote and track an order, all in one place and priced in Naira.",
-    ],
-    focus: [
-      {
-        title: "Searchable catalogue",
-        body: "Ultrasound machines, monitors, centrifuges and more, by search or by category.",
-      },
-      {
-        title: "Quotes and cart",
-        body: "Facilities collect what they need and ask for a quote directly.",
-      },
-      {
-        title: "Order tracking",
-        body: "Customers follow an order from purchase to delivery and installation.",
-      },
-      {
-        title: "Made for procurement",
-        body: "Clear Naira pricing, language options and a layout procurement teams can move through fast.",
-      },
-    ],
-    tags: ["Online store", "Healthcare", "Catalogue", "Order Tracking"],
-    color: "#2563d9",
-    screenshot: { src: "/images/projects/de-jeo.webp", ...SHOT },
-    link: "https://www.dejeosupplies.com/",
   },
   {
     slug: "enz-international",
