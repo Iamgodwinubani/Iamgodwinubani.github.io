@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         { title: "Your data", body: "I don't use accounts, tracking or cookies on this website." },
         {
           title: "Visits",
-          body: "As with any website, the hosting service may log basic technical details, such as your IP address, to keep it secure.",
+          body: "As with any website, the hosting service may log basic technical details, such as your IP address, to keep it secure. It also counts visits and measures page speed, without cookies.",
         },
         {
           title: "Chat",

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "deploy": "npm run build && npx wrangler@4 deploy"
+    "deploy": "npm run build && node scripts/deploy-cloudflare.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
