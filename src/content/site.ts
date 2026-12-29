@@ -11,6 +11,8 @@ export const site = {
     "Godwin Ubani is a technopreneur and software engineer building technology companies across software, AI, cybersecurity, clean energy and trade across borders.",
   url: "https://godwinubani.me",
   email: "hello@godwinubani.me",
+  /** The Sunbell assistant shown as a chat button on every page. */
+  assistantId: "6711ded6-db8b-45fd-836d-1e49eb6fcd6c",
   location: "Shenzhen, China",
   tagline: "Building things that move ideas forward.",
 

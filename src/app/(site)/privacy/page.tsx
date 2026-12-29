@@ -12,12 +12,16 @@ export default function PrivacyPage() {
   return (
     <TextPage
       title="Privacy"
-      updated="26 December 2026"
+      updated="30 December 2026"
       sections={[
-        { title: "Your data", body: "I don't use accounts, forms, tracking or cookies on this website." },
+        { title: "Your data", body: "I don't use accounts, tracking or cookies on this website." },
         {
           title: "Visits",
           body: "As with any website, the hosting service may log basic technical details, such as your IP address, to keep it secure.",
+        },
+        {
+          title: "Chat",
+          body: "If you use the chat, Sunbell, my company, saves your messages so the assistant can answer and remember the conversation. Your browser keeps a random code for the same reason.",
         },
         { title: "Emails", body: "If you email me, I only use your address to reply." },
         { title: "Questions", body: site.email },

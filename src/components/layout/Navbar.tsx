@@ -96,7 +96,7 @@ export function Navbar() {
         Skip to content
       </a>
       {/* Compact bar that floats off the top edge. Outer radius 16, gap 8, so links inside use radius 8. */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3">
+      <header data-at-top={showName ? undefined : ""} className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3">
         <nav
           aria-label="Primary"
           className={`flex w-full items-center justify-between rounded-2xl p-2 transition-colors ${

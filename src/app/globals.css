@@ -306,3 +306,10 @@ main[id],
     transition: none;
   }
 }
+
+/* On phones the chat button would sit on top of the name in the opening photo, so it waits until that has passed. */
+@media (max-width: 767px) {
+  body:has(header[data-at-top]) sunbell-chat:not(:focus-within) {
+    visibility: hidden;
+  }
+}

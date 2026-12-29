@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { GeistSans } from "geist/font/sans";
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={siteGraph()} />
         {children}
+        {/* Sunbell chat assistant, on every page. Loads after the page so it never slows it down. */}
+        <Script src="https://sunbell.app/widget.js" data-assistant={site.assistantId} strategy="lazyOnload" />
       </body>
     </html>
   );
