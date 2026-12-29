@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Build to plain static files (./out) so the site can be hosted on GitHub Pages.
+  // Build to plain static files (./out) so the site can be hosted on Cloudflare.
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },

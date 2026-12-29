@@ -47,9 +47,9 @@ The image shown when the site is shared is `src/app/opengraph-image.png` (1200×
 
 The Contact section shows your email, location and social profiles. To add or change a social profile, edit the `socials` list in `src/content/site.ts`.
 
-## Deploying (GitHub Pages)
+## Deploying (Cloudflare)
 
-The site is served by GitHub Pages from the `gh-pages` branch, which holds only the built files. The `main` branch holds the source.
+Cloudflare serves the site from the built files in `./out` (settings: `wrangler.jsonc`). GitHub holds the source on `main`.
 
 To publish changes:
 
@@ -58,7 +58,7 @@ git add -A && git commit -m "Update site" && git push   # save the source
 npm run deploy                                           # build and publish
 ```
 
-`npm run deploy` builds the site into `./out` and pushes it to `gh-pages`. GitHub Pages updates within a minute or two. The custom domain `godwinubani.me` is kept via the `CNAME` file it writes.
+`npm run deploy` needs a Cloudflare sign-in on this computer: run `npx wrangler login` once. `www.godwinubani.me` redirects to `godwinubani.me` through the small Worker in `cloudflare/www` (publish it with `npx wrangler deploy -c cloudflare/www/wrangler.jsonc`; it rarely changes).
 
 ## Structure
 

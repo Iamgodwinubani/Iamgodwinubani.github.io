@@ -1,3 +1,4 @@
+// OLD HOST, kept only as a backup until the move to Cloudflare has settled. Normal publishing: npm run deploy (Cloudflare).
 // Builds the site and publishes ./out to the gh-pages branch (served by GitHub Pages).
 // Usage: npm run deploy            (builds first)
 //        npm run deploy -- --skip-build

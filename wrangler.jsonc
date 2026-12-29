@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Cloudflare Workers, static files only: serves ./out (made by `npm run build`).
+  "name": "godwinubani",
+  "compatibility_date": "2026-12-01",
+  // Only the real domain serves the site, so search engines never see a second copy.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "godwinubani.me/*", "zone_name": "godwinubani.me" }],
+  "assets": {
+    "directory": "./out",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
