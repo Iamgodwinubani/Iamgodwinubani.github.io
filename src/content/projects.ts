@@ -69,7 +69,7 @@ export const projects: Project[] = [
     ],
     tags: ["Artificial intelligence", "Voice", "Customer service", "Appointments"],
     color: "#4f46e5",
-    screenshot: { src: "/images/projects/sunbell.webp", width: 1280, height: 864 },
+    screenshot: { src: "/images/projects/sunbell.webp", width: 1280, height: 800 },
     link: "https://sunbell.app/",
   },
   {
