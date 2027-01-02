@@ -6,17 +6,17 @@ import { Portrait } from "@/components/ui/Portrait";
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="container-page py-20 md:py-24">
-      <Reveal className="grid items-center gap-10 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-5 lg:col-span-4">
+    <section id="about" aria-labelledby="about-title" className="container-page py-24 md:py-40">
+      <Reveal className="grid items-end gap-10 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-5">
           <Portrait src={site.portraitAbout} alt={site.portraitAboutAlt} position="80% 40%" />
         </div>
 
-        <div className="md:col-span-7 lg:col-start-6">
+        <div className="md:col-span-7">
           <h2 id="about-title" className="sr-only">
             About
           </h2>
-          <blockquote className="heading-4 text-fg md:heading-3">{about.closing}</blockquote>
+          <blockquote className="heading-4 text-fg md:heading-3 lg:heading-1">{about.closing}</blockquote>
 
           {/* Godwin's bio, word for word, for anyone who wants it */}
           <details className="group mt-6">

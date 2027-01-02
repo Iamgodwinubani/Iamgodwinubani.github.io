@@ -1,61 +1,90 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { useState } from "react";
+import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { projects } from "@/content/projects";
 
-/**
- * One poster per project, in the project's own colour. Each sticks to the top while the next slides over it.
- * On phones and upright tablets a poster is shorter than the screen, so the next one always peeks in.
- * Very short screens (phones held sideways) scroll normally, because a poster would not fit.
- */
+/** Every project as one big line. Open a line and it fills with the project's colour and shows the work. */
 export function SelectedWork() {
+  const [open, setOpen] = useState<string[]>([]);
+
   return (
-    <section id="work" aria-labelledby="work-title" className="bg-[#f6f6f6]">
+    <section id="work" aria-labelledby="work-title" className="py-20 md:py-32">
       <h2 id="work-title" className="sr-only">
         Work
       </h2>
       <ul>
-        {projects.map((project) => (
-          <li
-            key={project.slug}
-            className="group/card relative top-0 flex h-[64svh] min-h-[480px] flex-col overflow-hidden rounded-t-3xl px-6 pt-24 text-white md:px-12 md:landscape:h-svh [@media(min-height:560px)]:sticky"
-            style={{ backgroundColor: project.color }}
-          >
-            <h3 className="text-[13vw] font-semibold leading-[0.95] tracking-[-0.055em] md:landscape:text-[min(8vw,16svh)]">
-              {/* Stretched link: the whole poster opens the project page */}
-              <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 after:z-[1] after:content-['']">
-                {project.name}
-              </Link>
-            </h3>
-            <div className="title-3 mb-8 mt-3 flex items-start justify-between gap-6 md:title-2 md:mb-12 md:mt-4">
-              <p className="flex flex-wrap gap-x-6">
-                <span>{project.kind}</span>
-                <span>{project.category}</span>
-              </p>
-              {project.link ? (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit site: ${project.name}`}
-                  className="relative z-10 -my-2 inline-flex shrink-0 items-center gap-1 py-2 underline-offset-4 hover:underline"
+        {projects.map((p) => {
+          const isOpen = open.includes(p.slug);
+          return (
+            <li
+              key={p.slug}
+              className={`work-row transition-colors duration-500 ${isOpen ? "text-white" : "text-fg"}`}
+              style={{ "--project": p.color, backgroundColor: isOpen ? p.color : undefined } as React.CSSProperties}
+            >
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`work-${p.slug}`}
+                  onClick={() => setOpen((o) => (isOpen ? o.filter((s) => s !== p.slug) : [...o, p.slug]))}
+                  className="container-page flex items-center justify-between gap-4 py-3 text-left -outline-offset-4 md:py-4"
                 >
-                  Visit
-                  <ArrowUpRightIcon size={20} aria-hidden />
-                </a>
-              ) : null}
-            </div>
-            {project.screenshot ? (
-              <Image
-                src={project.screenshot.src}
-                width={project.screenshot.width}
-                height={project.screenshot.height}
-                alt={`${project.name} website`}
-                className="mt-auto h-auto w-[125%] max-w-none shrink-0 rounded-tl-xl transition-transform duration-500 md:landscape:mx-auto md:landscape:w-[78%] md:landscape:rounded-t-2xl md:group-hover/card:-translate-y-2"
-              />
-            ) : null}
-          </li>
-        ))}
+                  <span className="text-[clamp(2.25rem,8.4vw,8rem)] font-semibold leading-[1.05] tracking-[-0.055em]">
+                    {p.name}
+                  </span>
+                  <span className="flex shrink-0 items-center gap-6">
+                    <span className="title-2 hidden md:block">{p.kind}</span>
+                    <PlusIcon size={28} aria-hidden className={`transition-transform duration-500 ${isOpen ? "rotate-45" : ""}`} />
+                  </span>
+                </button>
+              </h3>
+              <div
+                id={`work-${p.slug}`}
+                inert={!isOpen}
+                className={`grid transition-[grid-template-rows] duration-700 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+              >
+                <div className="overflow-hidden">
+                  <div className="container-page grid items-start gap-8 pb-10 pt-3 md:grid-cols-12 md:pb-16 md:pt-6">
+                    {p.screenshot ? (
+                      <Image
+                        src={p.screenshot.src}
+                        width={p.screenshot.width}
+                        height={p.screenshot.height}
+                        alt={`${p.name} website`}
+                        loading="lazy"
+                        className="h-auto w-full rounded-xl md:col-span-8 md:rounded-2xl"
+                      />
+                    ) : null}
+                    <div className="md:col-span-4">
+                      <p className="title-2 mb-1 md:hidden">{p.kind}</p>
+                      <p className="title-1">{p.summary}</p>
+                      <div className="mt-5 flex items-center gap-6">
+                        <Link href={`/work/${p.slug}`} className="button-md rounded-lg bg-white px-4 py-2 text-fg focus-visible:outline-white">
+                          See the story
+                        </Link>
+                        {p.link ? (
+                          <a
+                            href={p.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Visit site: ${p.name}`}
+                            className="button-md inline-flex items-center gap-1 py-2 underline-offset-4 hover:underline focus-visible:outline-white"
+                          >
+                            Visit
+                            <ArrowUpRightIcon size={20} aria-hidden />
+                          </a>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

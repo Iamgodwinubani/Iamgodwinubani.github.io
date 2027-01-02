@@ -10,8 +10,8 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="container-page flex flex-col gap-4 py-10 md:flex-row md:items-center md:justify-between">
-      <p className="body-6 text-muted">© 2026 {site.name}</p>
+    <footer className="container-page flex flex-col gap-4 pb-28 pt-10 md:flex-row md:py-10 md:pr-28 md:items-center md:justify-between">
+      <p className="body-6 text-muted">© {new Date().getFullYear()} {site.name}</p>
       <nav aria-label="Footer">
         <ul className="flex flex-wrap gap-x-6">
           {links.map((link) => (

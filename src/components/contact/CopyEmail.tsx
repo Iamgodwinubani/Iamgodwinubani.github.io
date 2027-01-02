@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { site } from "@/content/site";
-import { buttonClasses } from "@/components/ui/Button";
 
+/** The address itself is the button: one tap copies it. */
 export function CopyEmail() {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
@@ -24,16 +23,18 @@ export function CopyEmail() {
   };
 
   return (
-    <button type="button" onClick={copy} className={buttonClasses("secondary")}>
-      {state === "copied" ? (
-        <CheckIcon size={20} className="text-accent" aria-hidden />
-      ) : (
-        <CopyIcon size={20} aria-hidden />
-      )}
-      <span>{state === "copied" ? "Email copied" : state === "failed" ? "Copy failed. My address is on this page" : "Copy email"}</span>
-      <span className="sr-only" role="status" aria-live="polite">
-        {state === "copied" ? "Email address copied to clipboard" : ""}
-      </span>
-    </button>
+    <div>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={`Copy my email, ${site.email}`}
+        className="block max-w-full text-left text-[min(8.3vw,8.5rem)] font-semibold leading-[1.1] tracking-[-0.055em] transition-opacity hover:opacity-70"
+      >
+        {site.email}
+      </button>
+      <p className="title-2 mt-3 text-muted" role="status" aria-live="polite">
+        {state === "copied" ? "Copied. Talk soon." : state === "failed" ? "Press and hold the address to copy it." : "Tap to copy"}
+      </p>
+    </div>
   );
 }

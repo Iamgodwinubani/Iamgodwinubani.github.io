@@ -313,3 +313,69 @@ main[id],
     visibility: hidden;
   }
 }
+
+/* The opening screen: project cards circle the portrait.
+   Each card gets --s (left to right) and --d (back to front) from Hero.tsx. */
+.orbit {
+  --card: min(66vw, 38svh);
+  --rx: 62vw;
+  --front: 74.5svh;
+  --rise: 24svh;
+}
+.orbit-portrait {
+  position: absolute;
+  z-index: 50;
+  bottom: 33svh;
+  left: 50%;
+  height: min(48svh, 92vw);
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  /* His black jacket melts into the page colour */
+  mask-image: linear-gradient(#000 84%, transparent);
+  pointer-events: none;
+}
+.orbit-card {
+  position: absolute;
+  top: var(--front);
+  left: 50%;
+  width: var(--card);
+  aspect-ratio: 16 / 10;
+  margin-left: calc(var(--card) / -2);
+  margin-top: calc(var(--card) * -0.3125);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.5);
+  transform: translate3d(calc(var(--s) * var(--rx)), calc((var(--d) - 1) * var(--rise)), 0) perspective(1200px)
+    rotateY(calc(var(--s) * -38deg)) scale(calc(0.42 + 0.58 * var(--d)));
+  will-change: transform;
+}
+.orbit-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 768px) and (orientation: landscape) {
+  .orbit {
+    --card: min(30vw, 43svh);
+    --rx: min(37vw, 84svh);
+    --front: 81svh;
+    --rise: 44svh;
+  }
+  .orbit-portrait {
+    bottom: 25svh;
+    height: 56svh;
+  }
+}
+
+/* Pointing at a project in the list previews its colour */
+@media (hover: hover) {
+  .work-row:hover h3 button[aria-expanded="false"] {
+    color: var(--project);
+  }
+}
+.work-row h3 button {
+  transition: color 300ms var(--ease-out-expo);
+}

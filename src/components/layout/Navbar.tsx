@@ -126,7 +126,11 @@ export function Navbar() {
                     onClick={(e) => goTo(e, link.id)}
                     aria-current={isActive ? "location" : undefined}
                     className={`title-4 block rounded-lg px-3 py-2 transition-colors ${
-                      isActive ? "text-fg" : "text-muted hover:text-fg"
+                      !showName
+                        ? "text-white hover:opacity-70"
+                        : isActive
+                          ? "text-fg"
+                          : "text-muted hover:text-fg"
                     }`}
                   >
                     {link.label}
@@ -144,8 +148,8 @@ export function Navbar() {
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            <span className={`absolute h-0.5 w-6 bg-fg transition-transform duration-500 ${open ? "rotate-45" : "-translate-y-1"}`} />
-            <span className={`absolute h-0.5 w-6 bg-fg transition-transform duration-500 ${open ? "-rotate-45" : "translate-y-1"}`} />
+            <span className={`absolute h-0.5 w-6 transition-transform duration-500 ${showName ? "bg-fg" : "bg-white"} ${open ? "rotate-45" : "-translate-y-1"}`} />
+            <span className={`absolute h-0.5 w-6 transition-transform duration-500 ${showName ? "bg-fg" : "bg-white"} ${open ? "-rotate-45" : "translate-y-1"}`} />
           </button>
         </nav>
       </header>

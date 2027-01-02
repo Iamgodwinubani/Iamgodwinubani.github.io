@@ -22,8 +22,8 @@ export const site = {
    */
   portrait: "/images/portrait-godwin.webp",
   portraitAlt: "Portrait of Godwin Ubani",
-  /** Homepage photo. Its plain #f6f6f6 background blends into the page. */
-  portraitHero: { src: "/images/portrait-hero.webp", width: 1488, height: 1456 },
+  /** Homepage photo with its background removed, so projects can pass behind him. */
+  portraitCutout: { src: "/images/portrait-cutout.webp", width: 1488, height: 1204 },
   /** Second photograph, used in the About section. */
   portraitAbout: "/images/portrait-about.jpg",
   portraitAboutAlt: "Godwin Ubani testing hardware at a technology store",

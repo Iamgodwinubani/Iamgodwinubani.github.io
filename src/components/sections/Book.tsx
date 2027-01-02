@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { DownloadSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { book } from "@/content/book";
+import { SpinBook } from "./SpinBook";
 import { buttonClasses } from "@/components/ui/Button";
 
 /** The book as a standing object (styles: `.book-3d` in globals.css) beside one line from its foreword. */
@@ -14,8 +15,7 @@ export function Book() {
       <h2 id="book-title" className="sr-only">
         {book.title}
       </h2>
-      <div className="book-3d">
-        <div className="book-3d-body">
+      <SpinBook>
           <span aria-hidden className="book-3d-shadow" />
           <span aria-hidden className="book-3d-pages" />
           <span aria-hidden className="book-3d-spine">
@@ -29,10 +29,10 @@ export function Book() {
             alt={book.coverAlt}
             loading="eager"
             fetchPriority="low"
+            draggable={false}
             className="book-3d-front"
           />
-        </div>
-      </div>
+      </SpinBook>
       <div className="max-w-[640px]">
         <p className="text-[clamp(1.875rem,3.6vw,3.5rem)] font-semibold leading-[1.1] tracking-[-0.035em] md:portrait:text-[2.75rem]">
           {book.line.map((sentence) => (
