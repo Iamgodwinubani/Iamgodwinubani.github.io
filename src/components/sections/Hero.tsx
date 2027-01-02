@@ -193,7 +193,7 @@ export function Hero() {
             aria-hidden={i === active ? undefined : true}
             aria-label={`Open ${p.name}`}
             className="orbit-card focus-visible:outline-white"
-            style={place(i, 0) as CSSProperties}
+            style={{ ...place(i, 0), backgroundColor: p.color } as CSSProperties}
             onClick={(e) => {
               if (justDragged.current) {
                 e.preventDefault();
@@ -206,6 +206,10 @@ export function Hero() {
               }
             }}
           >
+            {/* Seen only until the picture has loaded */}
+            <span aria-hidden className="heading-5 absolute inset-0 flex items-center justify-center text-white">
+              {p.name}
+            </span>
             <Image src={`/images/projects/small/${p.slug}.webp`} width={720} height={450} alt="" draggable={false} loading="eager" />
           </Link>
         ))}
